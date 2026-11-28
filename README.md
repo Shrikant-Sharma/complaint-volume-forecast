@@ -88,6 +88,8 @@ Each run fetches the last 12 weeks again, stores a snapshot of how they look tha
 
 My first real run was on November 27, 2026. It logged 180 forecasts and scored none, because none was old enough, and it planned 840 agents for the week of December 7. The build had made one run on November 23 from the same last trusted week, so my run replaced its 180 logged forecasts. The first snapshot in `data/snapshots.csv` is the build's, and the second is mine.
 
+On November 28, 2026 the same job ran on GitHub, started by hand, and committed the counts, the snapshot, the forecast log and the latest page. The same day it ran once on a small EC2 instance, which printed the week's report and ended itself. That run changes nothing in the repository.
+
 `python 05_weekly_run.py --replay 12` rehearses the last 12 runs on stored counts to show the scoring working: 63 forecasts six weeks ahead, 9.7% error, and the 80% level holding 73.0% of the time. That is a rehearsal, not a record: it sees today's version of the old weeks.
 
 ## Limits
@@ -99,7 +101,7 @@ My first real run was on November 27, 2026. It logged 180 forecasts and scored n
 - Three weeks is not a final count. Between November 23 and November 27, 2026 weeks five to twelve weeks old were revised, one of them down by 2.3%. The snapshots will measure this after a few scheduled runs.
 - The rehearsal's 80% level held 73.0% of the time six weeks ahead, on 63 forecasts. That is under its promise, on few forecasts.
 - Staffing inputs are assumptions. The plan covers each line at its own level, which is not the same as a level for the whole operation.
-- The scheduled run on GitHub and the EC2 run have not run yet. The EC2 script was tested against a stand-in for AWS.
+- The weekly job has run on GitHub once, started by hand on November 28, 2026, and it committed its files. Its first run on the Monday schedule is due November 30, 2026. It has run once on EC2, on November 28, 2026, on an instance that ended itself.
 - An independent project on public data.
 
 ## What I learned

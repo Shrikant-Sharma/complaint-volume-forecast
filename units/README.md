@@ -137,7 +137,7 @@ The plus-or-minus of the library's range at the first refit week and one week la
 
 **The sampler**
 
-The hierarchical model is fitted 12 times in the back-test, each with four chains of 400 kept draws. Over those fits: 0 divergences, a largest R-hat of 1.020 over every parameter, and a smallest effective sample size of 227 out of 1,600 draws. In the new-unit test: 0 divergences, 1.030 and 150. R-hat compares the chains with each other, and near 1.00 they agree. For a forecast this is enough, and the seed check shows it. For reporting a parameter itself the chains should be longer.
+The hierarchical model is fitted 12 times in the back-test, each with four chains of 400 kept draws. Over those fits: 0 divergences, a largest R-hat of 1.020 over every parameter, and a smallest effective sample size of 227 out of 1,600 draws. In the new-unit test: 0 divergences, 1.030 and 150. In the two other seeds of the seed check: 0 divergences, 1.03 and 139. R-hat compares the chains with each other, and near 1.00 they agree. For a forecast this is enough, and the seed check shows it. For reporting a parameter itself the chains should be longer.
 
 ## How it works
 
@@ -216,7 +216,7 @@ python units/06_compare.py
 - Trend, the year-ago move and the holiday weeks are shared by all units. A unit with its own calendar is not served.
 - Nothing outside a unit's own counts and the calendar goes in: no population, no events.
 - In the new-unit test the spike guard still sees a new unit's earlier weeks. The models do not.
-- The largest R-hat was 1.03 and the smallest effective sample size 150, both in the new-unit test. That is enough for a forecast, and too little for quoting a parameter to three digits.
+- The largest R-hat was 1.03 and the smallest effective sample size 139, over all 48 fits. That is enough for a forecast, and too little for quoting a parameter to three digits.
 - It is not in use and no schedule runs it. The main project's weekly run does not include it.
 - An independent project on public data, presented on its own, and never described as work done for an employer.
 
