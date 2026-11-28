@@ -1,0 +1,4 @@
+# The add-on's own environment and Python's caches stay out of git.
+.venv/
+__pycache__/
+.pytest_cache/

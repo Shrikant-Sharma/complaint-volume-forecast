@@ -1,0 +1,10 @@
+line,Last 4 weeks,Seasonal baseline,Poisson,Negative binomial,best,weekly_count
+Credit reporting,8.9,8.2,8.0,8.3,Poisson,84360
+Debt collection,10.7,15.8,11.8,11.3,Last 4 weeks,4923
+Credit card or prepaid card,10.1,13.0,7.6,7.7,Poisson,1784
+Checking or savings account,7.2,12.1,7.6,7.3,Last 4 weeks,1300
+Money transfer or virtual currency,9.7,15.4,12.6,12.8,Last 4 weeks,597
+Mortgage,8.8,10.1,9.7,9.6,Last 4 weeks,469
+Vehicle loan or lease,9.7,16.7,12.8,12.4,Last 4 weeks,380
+Student loan,17.0,23.7,20.0,18.7,Last 4 weeks,337
+Personal or payday loan,11.0,12.6,10.4,10.1,Negative binomial,248

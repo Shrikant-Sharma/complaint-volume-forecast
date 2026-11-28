@@ -1,0 +1,575 @@
+====================================================================================================
+run_all.py started 2026-11-27T10:11:42-05:00: parts units and main, with the reference check
+[units] START versions: units\.venv\Scripts\python.exe run_all.py --versions units
+[main] START versions: .venv\Scripts\python.exe run_all.py --versions main
+[units]     Python 3.13.13 on Windows 11 (AMD64), 16 CPU threads
+[main]     Python 3.13.13 on Windows 11 (AMD64), 16 CPU threads
+[main]     numpy 2.4.4, pandas 2.3.3, scipy 1.17.1, statsmodels 0.14.6, pytest 9.2.0, boto3 1.44.9
+[main] DONE versions: 0 s
+[main] START step 1: tests of the main project (20 expected): .venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+[units]     numpy 2.4.4, pandas 2.3.3, scipy 1.18.1, statsmodels 0.14.6, scikit-learn 1.8.0, lightgbm 4.7.0, mlforecast 1.1.0, pymc 6.4.0, pytensor 3.3.8, arviz 1.3.0, nutpie 0.16.11, numba 0.68.0, pytest 9.2.0
+[units] DONE versions: 0 s
+[units] START step A1: tests of the add-on (28 expected): units\.venv\Scripts\python.exe -m pytest units/tests -q -p no:cacheprovider
+[main]     ....................                                                     [100%]
+[main]     20 passed in 7.56s
+[main] DONE step 1: tests of the main project (20 expected): 8 s
+[main] START step A0: the old spike guard beside the new one, week by week: .venv\Scripts\python.exe run_all.py --guard-check
+[main]     Checking or savings account: 461 weeks, lowest count 286, taken out as spikes: 3, weeks where the two guards differ: 0
+[main]     Credit card or prepaid card: 461 weeks, lowest count 355, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Credit reporting: 461 weeks, lowest count 1,557, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Debt collection: 461 weeks, lowest count 537, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Money transfer or virtual currency: 461 weeks, lowest count 54, taken out as spikes: 5, weeks where the two guards differ: 0
+[main]     Mortgage: 461 weeks, lowest count 268, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Personal or payday loan: 461 weeks, lowest count 45, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Student loan: 461 weeks, lowest count 30, taken out as spikes: 1, weeks where the two guards differ: 0
+[main]     Vehicle loan or lease: 461 weeks, lowest count 55, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     RESULT: the old guard and the new one give the same history in all 461 weeks of all 9 lines, to the week of 2026-10-26.
+[main] DONE step A0: the old spike guard beside the new one, week by week: 4 s
+[main] START reference check: back-test on the counts as stored: .venv\Scripts\python.exe 02_backtest.py
+[units]     ............................                                             [100%]
+[units]     28 passed in 15.77s
+[units] DONE step A1: tests of the add-on (28 expected): 18 s
+[units] START step A2: back-test, four methods: units\.venv\Scripts\python.exe units\01_backtest.py
+[units]     51 units, 461 weeks, 2018-01-01 to 2026-10-26
+[units]     g++ not available, if using conda: `conda install gxx`
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 1 of 12 at 2023-09-25, hierarchical fit 43 s, 0 divergences, largest R-hat 1.020, smallest effective sample 285
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 2 of 12 at 2023-12-25, hierarchical fit 35 s, 0 divergences, largest R-hat 1.017, smallest effective sample 353
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 3 of 12 at 2024-03-25, hierarchical fit 38 s, 0 divergences, largest R-hat 1.014, smallest effective sample 227
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 4 of 12 at 2024-06-24, hierarchical fit 39 s, 0 divergences, largest R-hat 1.013, smallest effective sample 323
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 5 of 12 at 2024-09-23, hierarchical fit 43 s, 0 divergences, largest R-hat 1.017, smallest effective sample 327
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[main]     origins 156: 2023-10-30 to 2026-10-19; rows 27,504; seconds 228
+[main] DONE reference check: back-test on the counts as stored: 231 s
+[main] START reference check: scores: .venv\Scripts\python.exe 03_score.py
+[main]     ## By weeks ahead, all product lines together
+[main]     
+[main]     WAPE is total error over total volume, so the largest line dominates it. The promised range is 80%.
+[main]     
+[main]     | h | model | wape_pct | median_error_pct | bias_pct | inside_range_pct | range_width_pct | forecasts |
+[main]     |---|---|---|---|---|---|---|---|
+[main]     | 1 | Last 4 weeks | 6.3 | 6.8 | -2.6 | 82.5 | 28.1 | 1404 |
+[main]     | 1 | Negative binomial | 5.8 | 6.5 | -1.1 | 87.8 | 33.1 | 1404 |
+[main]     | 1 | Poisson | 5.6 | 6.5 | -1.3 | 34.8 | 9.8 | 1404 |
+[main]     | 1 | Seasonal baseline | 7.3 | 8.5 | 1.0 | 81.9 | 39.9 | 1404 |
+[main]     | 2 | Last 4 weeks | 7.5 | 7.5 | -3.6 | 81.4 | 31.5 | 1395 |
+[main]     | 2 | Negative binomial | 6.6 | 7.4 | -1.6 | 86.2 | 35.1 | 1395 |
+[main]     | 2 | Poisson | 6.5 | 7.5 | -1.8 | 31.0 | 9.8 | 1395 |
+[main]     | 2 | Seasonal baseline | 8.9 | 9.6 | 1.5 | 79.9 | 46.1 | 1395 |
+[main]     | 4 | Last 4 weeks | 8.8 | 9.0 | -5.4 | 82.3 | 37.6 | 1377 |
+[main]     | 4 | Negative binomial | 7.7 | 8.8 | -2.6 | 82.6 | 38.8 | 1377 |
+[main]     | 4 | Poisson | 7.7 | 9.0 | -2.8 | 25.3 | 9.8 | 1377 |
+[main]     | 4 | Seasonal baseline | 11.0 | 11.2 | 2.3 | 79.7 | 51.5 | 1377 |
+[main]     | 6 | Last 4 weeks | 10.1 | 9.7 | -7.1 | 83.0 | 40.6 | 1359 |
+[main]     | 6 | Negative binomial | 9.2 | 10.0 | -3.7 | 80.4 | 41.7 | 1359 |
+[main]     | 6 | Poisson | 9.0 | 10.1 | -4.0 | 23.8 | 9.7 | 1359 |
+[main]     | 6 | Seasonal baseline | 12.2 | 13.3 | 3.2 | 80.1 | 56.9 | 1359 |
+[main]     | 8 | Last 4 weeks | 11.7 | 11.1 | -8.8 | 83.4 | 44.3 | 1341 |
+[main]     | 8 | Negative binomial | 10.7 | 11.3 | -4.7 | 78.4 | 41.1 | 1341 |
+[main]     | 8 | Poisson | 10.6 | 11.0 | -5.2 | 21.8 | 9.7 | 1341 |
+[main]     | 8 | Seasonal baseline | 13.3 | 14.4 | 4.1 | 79.3 | 61.8 | 1341 |
+[main]     
+[main]     ## Negative binomial against the last-4-weeks baseline: WAPE gap in points, with a 95% interval
+[main]     
+[main]     Negative is better for the model. The interval resamples 13-week blocks of origin weeks.
+[main]     
+[main]     | h | wape_gap_points | low | high |
+[main]     |---|---|---|---|
+[main]     | 1 | -0.49 | -1.69 | 0.32 |
+[main]     | 2 | -0.92 | -2.7 | 0.4 |
+[main]     | 4 | -1.15 | -2.88 | 0.62 |
+[main]     | 6 | -0.9 | -2.3 | 0.99 |
+[main]     | 8 | -1.05 | -2.94 | 1.15 |
+[main]     
+[main]     ## By product line, 6 weeks ahead: median error in percent
+[main]     
+[main]     | line | Last 4 weeks | Seasonal baseline | Poisson | Negative binomial | best | weekly_count |
+[main]     |---|---|---|---|---|---|---|
+[main]     | Credit reporting | 8.9 | 8.3 | 8.0 | 8.3 | Poisson | 84360 |
+[main]     | Debt collection | 10.7 | 15.8 | 11.8 | 11.4 | Last 4 weeks | 4923 |
+[main]     | Credit card or prepaid card | 10.1 | 13.0 | 7.6 | 7.7 | Poisson | 1784 |
+[main]     | Checking or savings account | 7.1 | 12.1 | 7.6 | 7.3 | Last 4 weeks | 1300 |
+[main]     | Money transfer or virtual currency | 9.4 | 14.7 | 12.5 | 12.5 | Last 4 weeks | 597 |
+[main]     | Mortgage | 8.7 | 10.1 | 9.5 | 9.6 | Last 4 weeks | 469 |
+[main]     | Vehicle loan or lease | 9.7 | 16.7 | 12.8 | 12.4 | Last 4 weeks | 380 |
+[main]     | Student loan | 17.0 | 23.7 | 20.0 | 18.7 | Last 4 weeks | 337 |
+[main]     | Personal or payday loan | 9.9 | 12.6 | 10.3 | 10.0 | Last 4 weeks | 248 |
+[main] DONE reference check: scores: 5 s
+[main] START reference check: staffing study: .venv\Scripts\python.exe 04_staffing.py
+[units]       h=6: refit 6 of 12 at 2024-12-23, hierarchical fit 48 s, 0 divergences, largest R-hat 1.013, smallest effective sample 317
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[main]     # Staffing: what each service level would have cost, 151 weeks, planned 6 weeks ahead
+[main]     
+[main]     Assumptions, not data: handling minutes for each line, 1,800 productive minutes an agent a week, $1,400 an agent a week, overtime up to 10% at 1.5 times the cost. The volume is every complaint the CFPB received, as if one team handled them all.
+[main]     
+[main]     | model | service_level | agents_a_week | cost_a_week | cost_over_known_pct | weeks_fully_handled_pct | weeks_needing_overtime_pct | unhandled_pct_of_minutes | worst_week_unhandled_pct | unhandled_pct_without_worst_week |
+[main]     |---|---|---|---|---|---|---|---|---|---|
+[main]     | Last 4 weeks, range from its past errors | 0.5 | 427 | 621538 | 4.2 | 67.5 | 77.5 | 2.39 | 65.1 | 1.33 |
+[main]     | Last 4 weeks, range from its past errors | 0.8 | 477 | 672633 | 12.8 | 90.1 | 21.9 | 1.54 | 60.5 | 0.55 |
+[main]     | Last 4 weeks, range from its past errors | 0.9 | 507 | 713311 | 19.6 | 94.7 | 13.2 | 1.41 | 59.3 | 0.43 |
+[main]     | Last 4 weeks, range from its past errors | 0.95 | 543 | 761169 | 27.6 | 97.4 | 6.6 | 1.32 | 58.9 | 0.35 |
+[main]     | Negative binomial | 0.5 | 405 | 599880 | 0.6 | 45.7 | 93.4 | 3.48 | 66.9 | 2.4 |
+[main]     | Negative binomial | 0.8 | 449 | 638569 | 7.0 | 79.5 | 40.4 | 2.06 | 62.9 | 1.03 |
+[main]     | Negative binomial | 0.9 | 474 | 669041 | 12.2 | 88.1 | 25.8 | 1.71 | 60.7 | 0.71 |
+[main]     | Negative binomial | 0.95 | 495 | 696855 | 16.8 | 90.1 | 17.2 | 1.51 | 59.3 | 0.53 |
+[main]     
+[main]     Cost if every week's count had been known in advance: $596,541 a week.
+[main] DONE reference check: staffing study: 39 s
+[main] START reference check: keep these tables: .venv\Scripts\python.exe run_all.py --keep-reference-check
+[main]     kept 12 tables in results/reference_check: backtest_forecasts.csv, latest.md, range_by_line.csv, score_by_horizon.csv, score_by_line.csv, score_gap.csv, score_quantiles.csv, scores.md, spike_study.csv, staffing.md, staffing_by_level.csv, staffing_by_week.csv
+[main] DONE reference check: keep these tables: 0 s
+[main] START step 2: fetch the newest 4 weeks: .venv\Scripts\python.exe 00_fetch_counts.py --weeks 4
+[main]     weeks fetched 4: 2026-10-26 to 2026-11-16; rows stored 4521
+[main] DONE step 2: fetch the newest 4 weeks: 6 s
+[main] START step A0 again, on the counts just fetched: .venv\Scripts\python.exe run_all.py --guard-check
+[main]     Checking or savings account: 461 weeks, lowest count 286, taken out as spikes: 3, weeks where the two guards differ: 0
+[main]     Credit card or prepaid card: 461 weeks, lowest count 355, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Credit reporting: 461 weeks, lowest count 1,557, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Debt collection: 461 weeks, lowest count 537, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Money transfer or virtual currency: 461 weeks, lowest count 54, taken out as spikes: 5, weeks where the two guards differ: 0
+[main]     Mortgage: 461 weeks, lowest count 268, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Personal or payday loan: 461 weeks, lowest count 45, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Student loan: 461 weeks, lowest count 30, taken out as spikes: 1, weeks where the two guards differ: 0
+[main]     Vehicle loan or lease: 461 weeks, lowest count 55, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     RESULT: the old guard and the new one give the same history in all 461 weeks of all 9 lines, to the week of 2026-10-26.
+[main] DONE step A0 again, on the counts just fetched: 4 s
+[main] START step 2: the newest weeks as stored: .venv\Scripts\python.exe run_all.py --newest-weeks
+[main]     464 weeks stored, 2018-01-01 to 2026-11-16, 18,490,876 complaints in the 9 lines
+[main]     week        fetched      all lines  credit reporting
+[main]     2026-10-12  2026-11-23     173,444           160,819
+[main]     2026-10-19  2026-11-23     181,533           168,049
+[main]     2026-10-26  2026-11-27     181,159           168,484
+[main]     2026-11-02  2026-11-27     184,260           170,729
+[main]     2026-11-09  2026-11-27     176,424           165,041
+[main]     2026-11-16  2026-11-27     142,724           138,433
+[main] DONE step 2: the newest weeks as stored: 4 s
+[main] START step 4: back-test: .venv\Scripts\python.exe 02_backtest.py
+[units]       h=6: refit 7 of 12 at 2025-03-24, hierarchical fit 44 s, 0 divergences, largest R-hat 1.014, smallest effective sample 246
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 8 of 12 at 2025-06-23, hierarchical fit 45 s, 0 divergences, largest R-hat 1.013, smallest effective sample 341
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 9 of 12 at 2025-09-22, hierarchical fit 45 s, 0 divergences, largest R-hat 1.017, smallest effective sample 328
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 10 of 12 at 2025-12-22, hierarchical fit 53 s, 0 divergences, largest R-hat 1.018, smallest effective sample 290
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 11 of 12 at 2026-03-23, hierarchical fit 47 s, 0 divergences, largest R-hat 1.014, smallest effective sample 315
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       h=6: refit 12 of 12 at 2026-06-22, hierarchical fit 48 s, 0 divergences, largest R-hat 1.017, smallest effective sample 383
+[units]       h=6: mlforecast done
+[units]     31,824 forecasts in 9.4 minutes -> results/forecasts.csv
+[units] DONE step A2: back-test, four methods: 568 s
+[units] START step A2: scores: units\.venv\Scripts\python.exe units\02_score.py
+[units]     wrote results\scores.md
+[units] DONE step A2: scores: 3 s
+[units] START step A3: the library's own range: units\.venv\Scripts\python.exe units\05_library_range.py
+[main]     origins 156: 2023-10-30 to 2026-10-19; rows 27,504; seconds 292
+[main] DONE step 4: back-test: 296 s
+[main] START step 4: scores: .venv\Scripts\python.exe 03_score.py
+[main]     ## By weeks ahead, all product lines together
+[main]     
+[main]     WAPE is total error over total volume, so the largest line dominates it. The promised range is 80%.
+[main]     
+[main]     | h | model | wape_pct | median_error_pct | bias_pct | inside_range_pct | range_width_pct | forecasts |
+[main]     |---|---|---|---|---|---|---|---|
+[main]     | 1 | Last 4 weeks | 6.3 | 6.8 | -2.6 | 82.5 | 28.1 | 1404 |
+[main]     | 1 | Negative binomial | 5.8 | 6.5 | -1.1 | 87.8 | 33.1 | 1404 |
+[main]     | 1 | Poisson | 5.6 | 6.5 | -1.3 | 34.7 | 9.8 | 1404 |
+[main]     | 1 | Seasonal baseline | 7.3 | 8.5 | 1.0 | 81.9 | 39.9 | 1404 |
+[main]     | 2 | Last 4 weeks | 7.5 | 7.5 | -3.6 | 81.4 | 31.5 | 1395 |
+[main]     | 2 | Negative binomial | 6.6 | 7.4 | -1.6 | 86.2 | 35.1 | 1395 |
+[main]     | 2 | Poisson | 6.5 | 7.5 | -1.8 | 31.0 | 9.8 | 1395 |
+[main]     | 2 | Seasonal baseline | 8.9 | 9.6 | 1.5 | 79.9 | 46.1 | 1395 |
+[main]     | 4 | Last 4 weeks | 8.9 | 9.0 | -5.4 | 82.3 | 37.6 | 1377 |
+[main]     | 4 | Negative binomial | 7.7 | 8.8 | -2.6 | 82.6 | 38.8 | 1377 |
+[main]     | 4 | Poisson | 7.7 | 9.0 | -2.8 | 25.3 | 9.8 | 1377 |
+[main]     | 4 | Seasonal baseline | 11.0 | 11.3 | 2.3 | 79.7 | 51.5 | 1377 |
+[main]     | 6 | Last 4 weeks | 10.1 | 9.7 | -7.1 | 83.0 | 40.6 | 1359 |
+[main]     | 6 | Negative binomial | 9.2 | 10.1 | -3.7 | 80.4 | 41.7 | 1359 |
+[main]     | 6 | Poisson | 9.0 | 10.1 | -4.0 | 23.8 | 9.7 | 1359 |
+[main]     | 6 | Seasonal baseline | 12.2 | 13.3 | 3.2 | 80.1 | 56.9 | 1359 |
+[main]     | 8 | Last 4 weeks | 11.7 | 11.1 | -8.8 | 83.4 | 44.3 | 1341 |
+[main]     | 8 | Negative binomial | 10.7 | 11.3 | -4.7 | 78.4 | 41.1 | 1341 |
+[main]     | 8 | Poisson | 10.6 | 11.0 | -5.2 | 21.8 | 9.7 | 1341 |
+[main]     | 8 | Seasonal baseline | 13.3 | 14.5 | 4.1 | 79.3 | 61.8 | 1341 |
+[main]     
+[main]     ## Negative binomial against the last-4-weeks baseline: WAPE gap in points, with a 95% interval
+[main]     
+[main]     Negative is better for the model. The interval resamples 13-week blocks of origin weeks.
+[main]     
+[main]     | h | wape_gap_points | low | high |
+[main]     |---|---|---|---|
+[main]     | 1 | -0.49 | -1.69 | 0.32 |
+[main]     | 2 | -0.92 | -2.7 | 0.4 |
+[main]     | 4 | -1.15 | -2.88 | 0.62 |
+[main]     | 6 | -0.9 | -2.3 | 0.99 |
+[main]     | 8 | -1.05 | -2.94 | 1.15 |
+[main]     
+[main]     ## By product line, 6 weeks ahead: median error in percent
+[main]     
+[main]     | line | Last 4 weeks | Seasonal baseline | Poisson | Negative binomial | best | weekly_count |
+[main]     |---|---|---|---|---|---|---|
+[main]     | Credit reporting | 8.9 | 8.3 | 8.0 | 8.3 | Poisson | 84360 |
+[main]     | Debt collection | 10.7 | 15.8 | 11.8 | 11.4 | Last 4 weeks | 4923 |
+[main]     | Credit card or prepaid card | 10.1 | 13.0 | 7.6 | 7.7 | Poisson | 1784 |
+[main]     | Checking or savings account | 7.2 | 12.1 | 7.6 | 7.3 | Last 4 weeks | 1300 |
+[main]     | Money transfer or virtual currency | 9.5 | 14.7 | 12.5 | 12.5 | Last 4 weeks | 597 |
+[main]     | Mortgage | 8.7 | 10.1 | 9.6 | 9.6 | Last 4 weeks | 469 |
+[main]     | Vehicle loan or lease | 9.7 | 16.7 | 12.8 | 12.4 | Last 4 weeks | 380 |
+[main]     | Student loan | 17.0 | 23.7 | 20.0 | 18.7 | Last 4 weeks | 337 |
+[main]     | Personal or payday loan | 9.9 | 12.6 | 10.3 | 10.0 | Last 4 weeks | 248 |
+[main] DONE step 4: scores: 4 s
+[main] START step 5: staffing study: .venv\Scripts\python.exe 04_staffing.py
+[main]     # Staffing: what each service level would have cost, 151 weeks, planned 6 weeks ahead
+[main]     
+[main]     Assumptions, not data: handling minutes for each line, 1,800 productive minutes an agent a week, $1,400 an agent a week, overtime up to 10% at 1.5 times the cost. The volume is every complaint the CFPB received, as if one team handled them all.
+[main]     
+[main]     | model | service_level | agents_a_week | cost_a_week | cost_over_known_pct | weeks_fully_handled_pct | weeks_needing_overtime_pct | unhandled_pct_of_minutes | worst_week_unhandled_pct | unhandled_pct_without_worst_week |
+[main]     |---|---|---|---|---|---|---|---|---|---|
+[main]     | Last 4 weeks, range from its past errors | 0.5 | 427 | 621568 | 4.2 | 67.5 | 77.5 | 2.39 | 65.1 | 1.33 |
+[main]     | Last 4 weeks, range from its past errors | 0.8 | 477 | 672650 | 12.8 | 90.1 | 21.9 | 1.54 | 60.5 | 0.55 |
+[main]     | Last 4 weeks, range from its past errors | 0.9 | 507 | 713311 | 19.6 | 94.7 | 13.2 | 1.41 | 59.3 | 0.43 |
+[main]     | Last 4 weeks, range from its past errors | 0.95 | 543 | 761169 | 27.6 | 97.4 | 6.6 | 1.32 | 58.9 | 0.35 |
+[main]     | Negative binomial | 0.5 | 405 | 599891 | 0.6 | 45.7 | 93.4 | 3.48 | 66.9 | 2.41 |
+[main]     | Negative binomial | 0.8 | 449 | 638602 | 7.0 | 79.5 | 40.4 | 2.06 | 62.9 | 1.03 |
+[main]     | Negative binomial | 0.9 | 474 | 669058 | 12.2 | 88.1 | 25.8 | 1.71 | 60.7 | 0.71 |
+[main]     | Negative binomial | 0.95 | 495 | 696855 | 16.8 | 90.1 | 17.2 | 1.51 | 59.3 | 0.53 |
+[main]     
+[main]     Cost if every week's count had been known in advance: $596,570 a week.
+[main] DONE step 5: staffing study: 39 s
+[main] ALL STEPS OF THIS PART DONE in 640 s
+[units]     wrote results\library_range.md
+[units] DONE step A3: the library's own range: 97 s
+[units] START step A3: units with 12 weeks of history: units\.venv\Scripts\python.exe units\04_new_unit.py
+[units]     treated as new: NM, OR, VT, DC, NV, TN, GA, PA, TX
+[units]     g++ not available, if using conda: `conda install gxx`
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 1 at 2023-09-25
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 2 at 2023-12-25
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 3 at 2024-03-25
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 4 at 2024-06-24
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 5 at 2024-09-23
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 6 at 2024-12-23
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 7 at 2025-03-24
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 8 at 2025-06-23
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 9 at 2025-09-22
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 10 at 2025-12-22
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 11 at 2026-03-23
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       refit 12 at 2026-06-22
+[units]     wrote results\new_unit.md
+[units] DONE step A3: units with 12 weeks of history: 430 s
+[units] START step A3: seed check: units\.venv\Scripts\python.exe units\03_seed_check.py
+[units]       mlforecast seed 0: gap -0.10 points, small units +1.80, weekly total -0.28
+[units]       mlforecast seed 1: gap -0.16 points, small units +1.95, weekly total -0.37
+[units]       mlforecast seed 2: gap -0.10 points, small units +1.90, weekly total -0.26
+[units]       mlforecast seed 3: gap -0.16 points, small units +1.86, weekly total -0.35
+[units]       mlforecast seed 4: gap -0.22 points, small units +1.76, weekly total -0.38
+[units]       hierarchical seed 0: gap +0.06 points, small units -0.70, weekly total -1.40
+[units]     g++ not available, if using conda: `conda install gxx`
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+====================================================================================================
+run_all.py started 2026-11-27T10:32:31-05:00: after the decision
+[main] START versions: .venv\Scripts\python.exe run_all.py --versions main
+[main]     Python 3.13.13 on Windows 11 (AMD64), 16 CPU threads
+[main]     numpy 2.4.4, pandas 2.3.3, scipy 1.17.1, statsmodels 0.14.6, pytest 9.2.0, boto3 1.44.9
+[main] DONE versions: 0 s
+[main] START step 7: the real weekly run, at the service level in settings.json: .venv\Scripts\python.exe 05_weekly_run.py
+[main]     weeks fetched 12: 2026-08-31 to 2026-11-16; rows stored 4521
+[main]     run of 2026-11-27: origin 2026-10-26, scored 0, plan week 2026-12-07, agents 840
+[main]     wrote results/latest.md
+[main] DONE step 7: the real weekly run, at the service level in settings.json: 28 s
+[main] START step 7: the weekly page: .venv\Scripts\python.exe run_all.py --show results\latest.md
+[main]     # Weekly run of 2026-11-27
+[main]     
+[main]     Counts trusted through the week of 2026-10-26: newer weeks are still filling in. Forecast method for staffing: last_4_weeks. 0 logged forecasts were scored in this run.
+[main]     
+[main]     ## Forecast for the week of 2026-12-07, 6 weeks after the last trusted week
+[main]     
+[main]     | line | forecast | low | high | plan to (80%) |
+[main]     |---|---|---|---|---|
+[main]     | Checking or savings account | 2054 | 1834 | 2451 | 2304 |
+[main]     | Credit card or prepaid card | 2379 | 2030 | 2831 | 2727 |
+[main]     | Credit reporting | 161095 | 160070 | 197135 | 189514 |
+[main]     | Debt collection | 5364 | 4636 | 7109 | 6588 |
+[main]     | Money transfer or virtual currency | 912 | 754 | 1099 | 1054 |
+[main]     | Mortgage | 783 | 682 | 944 | 888 |
+[main]     | Personal or payday loan | 507 | 433 | 639 | 608 |
+[main]     | Student loan | 350 | 232 | 498 | 405 |
+[main]     | Vehicle loan or lease | 565 | 487 | 706 | 661 |
+[main]     
+[main]     ## Staff for that week
+[main]     
+[main]     | team | agents |
+[main]     |---|---|
+[main]     | Credit and collections | 705 |
+[main]     | Cards and deposits | 85 |
+[main]     | Lending | 50 |
+[main]     | Generalists | 0 |
+[main]     | Cost for the week | $1,176,000 |
+[main]     
+[main]     ## Scoreboard: logged forecasts whose real count has arrived
+[main]     
+[main]     None yet. A forecast is scored once its week is old enough to trust.
+[main]     
+[main]     ## How much a week's count grows after it is first seen (share of the latest count, by age in weeks)
+[main]     
+[main]     | age_weeks | mean | count |
+[main]     |---|---|---|
+[main]     | 0 | 86.4 | 2 |
+[main]     | 1 | 93.6 | 2 |
+[main]     | 2 | 99.8 | 2 |
+[main]     | 3 | 99.9 | 2 |
+[main]     | 4 | 101.2 | 2 |
+[main]     | 5 | 99.9 | 2 |
+[main]     | 6 | 100.6 | 2 |
+[main]     | 7 | 100.1 | 2 |
+[main]     | 8 | 100.0 | 2 |
+[main]     | 9 | 100.0 | 2 |
+[main]     | 10 | 100.0 | 2 |
+[main]     | 11 | 100.0 | 2 |
+[main]     
+[main] DONE step 7: the weekly page: 0 s
+[main] START step 2 again: the newest weeks as stored: .venv\Scripts\python.exe run_all.py --newest-weeks
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[main]     464 weeks stored, 2018-01-01 to 2026-11-16, 18,484,389 complaints in the 9 lines
+[main]     week        fetched      all lines  credit reporting
+[main]     2026-10-12  2026-11-27     173,652           160,793
+[main]     2026-10-19  2026-11-27     177,279           163,586
+[main]     2026-10-26  2026-11-27     181,159           168,484
+[main]     2026-11-02  2026-11-27     184,260           170,729
+[main]     2026-11-09  2026-11-27     176,424           165,041
+[main]     2026-11-16  2026-11-27     142,724           138,433
+[main] DONE step 2 again: the newest weeks as stored: 4 s
+[main] START step A0 again, on the counts just fetched: .venv\Scripts\python.exe run_all.py --guard-check
+[main]     Checking or savings account: 461 weeks, lowest count 286, taken out as spikes: 3, weeks where the two guards differ: 0
+[main]     Credit card or prepaid card: 461 weeks, lowest count 355, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Credit reporting: 461 weeks, lowest count 1,557, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Debt collection: 461 weeks, lowest count 537, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Money transfer or virtual currency: 461 weeks, lowest count 54, taken out as spikes: 5, weeks where the two guards differ: 0
+[main]     Mortgage: 461 weeks, lowest count 268, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Personal or payday loan: 461 weeks, lowest count 45, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     Student loan: 461 weeks, lowest count 30, taken out as spikes: 1, weeks where the two guards differ: 0
+[main]     Vehicle loan or lease: 461 weeks, lowest count 55, taken out as spikes: 0, weeks where the two guards differ: 0
+[main]     RESULT: the old guard and the new one give the same history in all 461 weeks of all 9 lines, to the week of 2026-10-26.
+[main] DONE step A0 again, on the counts just fetched: 4 s
+[main] START step 6: back-test again, on the counts just fetched: .venv\Scripts\python.exe 02_backtest.py
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[main]     origins 156: 2023-10-30 to 2026-10-19; rows 27,504; seconds 214
+[main] DONE step 6: back-test again, on the counts just fetched: 217 s
+[main] START step 6: scores again: .venv\Scripts\python.exe 03_score.py
+[main]     ## By weeks ahead, all product lines together
+[main]     
+[main]     WAPE is total error over total volume, so the largest line dominates it. The promised range is 80%.
+[main]     
+[main]     | h | model | wape_pct | median_error_pct | bias_pct | inside_range_pct | range_width_pct | forecasts |
+[main]     |---|---|---|---|---|---|---|---|
+[main]     | 1 | Last 4 weeks | 6.3 | 6.8 | -2.6 | 82.5 | 28.1 | 1404 |
+[main]     | 1 | Negative binomial | 5.8 | 6.5 | -1.1 | 87.7 | 33.1 | 1404 |
+[main]     | 1 | Poisson | 5.6 | 6.5 | -1.2 | 34.6 | 9.8 | 1404 |
+[main]     | 1 | Seasonal baseline | 7.3 | 8.5 | 1.1 | 81.9 | 39.9 | 1404 |
+[main]     | 2 | Last 4 weeks | 7.5 | 7.5 | -3.5 | 81.2 | 31.5 | 1395 |
+[main]     | 2 | Negative binomial | 6.6 | 7.4 | -1.6 | 86.1 | 35.1 | 1395 |
+[main]     | 2 | Poisson | 6.5 | 7.5 | -1.7 | 30.7 | 9.8 | 1395 |
+[main]     | 2 | Seasonal baseline | 8.8 | 9.5 | 1.5 | 79.8 | 46.1 | 1395 |
+[main]     | 4 | Last 4 weeks | 8.8 | 9.2 | -5.4 | 82.1 | 37.6 | 1377 |
+[main]     | 4 | Negative binomial | 7.7 | 8.9 | -2.6 | 82.5 | 38.8 | 1377 |
+[main]     | 4 | Poisson | 7.7 | 9.1 | -2.8 | 25.0 | 9.8 | 1377 |
+[main]     | 4 | Seasonal baseline | 10.9 | 11.3 | 2.4 | 79.7 | 51.5 | 1377 |
+[main]     | 6 | Last 4 weeks | 10.1 | 9.7 | -7.1 | 82.9 | 40.6 | 1359 |
+[main]     | 6 | Negative binomial | 9.2 | 10.1 | -3.6 | 80.3 | 41.7 | 1359 |
+[main]     | 6 | Poisson | 9.0 | 10.2 | -4.0 | 23.3 | 9.7 | 1359 |
+[main]     | 6 | Seasonal baseline | 12.2 | 13.3 | 3.3 | 80.1 | 56.9 | 1359 |
+[main]     | 8 | Last 4 weeks | 11.7 | 11.3 | -8.8 | 83.3 | 44.3 | 1341 |
+[main]     | 8 | Negative binomial | 10.6 | 11.3 | -4.6 | 78.2 | 41.1 | 1341 |
+[main]     | 8 | Poisson | 10.5 | 11.1 | -5.2 | 21.6 | 9.7 | 1341 |
+[main]     | 8 | Seasonal baseline | 13.2 | 14.6 | 4.2 | 79.2 | 61.8 | 1341 |
+[main]     
+[main]     ## Negative binomial against the last-4-weeks baseline: WAPE gap in points, with a 95% interval
+[main]     
+[main]     Negative is better for the model. The interval resamples 13-week blocks of origin weeks.
+[main]     
+[main]     | h | wape_gap_points | low | high |
+[main]     |---|---|---|---|
+[main]     | 1 | -0.5 | -1.69 | 0.32 |
+[main]     | 2 | -0.92 | -2.7 | 0.4 |
+[main]     | 4 | -1.15 | -2.87 | 0.62 |
+[main]     | 6 | -0.89 | -2.3 | 1.0 |
+[main]     | 8 | -1.04 | -2.94 | 1.16 |
+[main]     
+[main]     ## By product line, 6 weeks ahead: median error in percent
+[main]     
+[main]     | line | Last 4 weeks | Seasonal baseline | Poisson | Negative binomial | best | weekly_count |
+[main]     |---|---|---|---|---|---|---|
+[main]     | Credit reporting | 8.9 | 8.2 | 8.0 | 8.3 | Poisson | 84360 |
+[main]     | Debt collection | 10.7 | 15.8 | 11.8 | 11.3 | Last 4 weeks | 4923 |
+[main]     | Credit card or prepaid card | 10.1 | 13.0 | 7.6 | 7.7 | Poisson | 1784 |
+[main]     | Checking or savings account | 7.2 | 12.1 | 7.6 | 7.3 | Last 4 weeks | 1300 |
+[main]     | Money transfer or virtual currency | 9.7 | 15.4 | 12.6 | 12.8 | Last 4 weeks | 597 |
+[main]     | Mortgage | 8.8 | 10.1 | 9.7 | 9.6 | Last 4 weeks | 469 |
+[main]     | Vehicle loan or lease | 9.7 | 16.7 | 12.8 | 12.4 | Last 4 weeks | 380 |
+[main]     | Student loan | 17.0 | 23.7 | 20.0 | 18.7 | Last 4 weeks | 337 |
+[main]     | Personal or payday loan | 11.0 | 12.6 | 10.4 | 10.1 | Negative binomial | 248 |
+[main] DONE step 6: scores again: 4 s
+[main] START step 6: staffing study again: .venv\Scripts\python.exe 04_staffing.py
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[main]     # Staffing: what each service level would have cost, 151 weeks, planned 6 weeks ahead
+[main]     
+[main]     Assumptions, not data: handling minutes for each line, 1,800 productive minutes an agent a week, $1,400 an agent a week, overtime up to 10% at 1.5 times the cost. The volume is every complaint the CFPB received, as if one team handled them all.
+[main]     
+[main]     | model | service_level | agents_a_week | cost_a_week | cost_over_known_pct | weeks_fully_handled_pct | weeks_needing_overtime_pct | unhandled_pct_of_minutes | worst_week_unhandled_pct | unhandled_pct_without_worst_week |
+[main]     |---|---|---|---|---|---|---|---|---|---|
+[main]     | Last 4 weeks, range from its past errors | 0.5 | 427 | 621581 | 4.2 | 66.9 | 77.5 | 2.38 | 65.1 | 1.32 |
+[main]     | Last 4 weeks, range from its past errors | 0.8 | 477 | 672472 | 12.7 | 90.1 | 21.9 | 1.54 | 60.5 | 0.55 |
+[main]     | Last 4 weeks, range from its past errors | 0.9 | 507 | 713314 | 19.6 | 94.7 | 13.9 | 1.41 | 59.3 | 0.43 |
+[main]     | Last 4 weeks, range from its past errors | 0.95 | 543 | 761159 | 27.6 | 97.4 | 6.6 | 1.32 | 58.9 | 0.35 |
+[main]     | Negative binomial | 0.5 | 405 | 599890 | 0.6 | 45.0 | 93.4 | 3.46 | 66.9 | 2.39 |
+[main]     | Negative binomial | 0.8 | 449 | 638437 | 7.0 | 79.5 | 40.4 | 2.06 | 62.9 | 1.03 |
+[main]     | Negative binomial | 0.9 | 474 | 668897 | 12.1 | 88.1 | 25.8 | 1.71 | 60.7 | 0.71 |
+[main]     | Negative binomial | 0.95 | 495 | 696855 | 16.8 | 90.1 | 17.2 | 1.51 | 59.3 | 0.53 |
+[main]     
+[main]     Cost if every week's count had been known in advance: $596,467 a week.
+[main] DONE step 6: staffing study again: 29 s
+[main] START step 7: rehearsal of the last 12 weekly runs: .venv\Scripts\python.exe 05_weekly_run.py --replay 12
+[main]     rehearsed 2026-08-31: origin 2026-08-03, scored 0
+[main]     rehearsed 2026-09-07: origin 2026-08-10, scored 36
+[main]     rehearsed 2026-09-14: origin 2026-08-17, scored 72
+[main]     rehearsed 2026-09-21: origin 2026-08-24, scored 72
+[main]     rehearsed 2026-09-28: origin 2026-08-31, scored 108
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[main]     rehearsed 2026-10-05: origin 2026-09-07, scored 108
+[main]     rehearsed 2026-10-12: origin 2026-09-14, scored 144
+[main]     rehearsed 2026-10-19: origin 2026-09-21, scored 144
+[main]     rehearsed 2026-10-26: origin 2026-09-28, scored 180
+[main]     rehearsed 2026-11-02: origin 2026-10-05, scored 180
+[main]     rehearsed 2026-11-09: origin 2026-10-12, scored 180
+[main]     rehearsed 2026-11-16: origin 2026-10-19, scored 180
+[main]     rehearsed 2026-11-23: origin 2026-10-26, scored 180
+[main] DONE step 7: rehearsal of the last 12 weekly runs: 23 s
+[main] START step 7: the rehearsal's page: .venv\Scripts\python.exe run_all.py --show results\replay\latest.md
+[main]     # Weekly run of 2026-11-23
+[main]     
+[main]     Counts trusted through the week of 2026-10-26: newer weeks are still filling in. Forecast method for staffing: last_4_weeks. 180 logged forecasts were scored in this run.
+[main]     
+[main]     ## Forecast for the week of 2026-12-07, 6 weeks after the last trusted week
+[main]     
+[main]     | line | forecast | low | high | plan to (80%) |
+[main]     |---|---|---|---|---|
+[main]     | Checking or savings account | 2054 | 1834 | 2451 | 2304 |
+[main]     | Credit card or prepaid card | 2379 | 2030 | 2831 | 2727 |
+[main]     | Credit reporting | 161095 | 160070 | 197135 | 189514 |
+[main]     | Debt collection | 5364 | 4636 | 7109 | 6588 |
+[main]     | Money transfer or virtual currency | 912 | 754 | 1099 | 1054 |
+[main]     | Mortgage | 783 | 682 | 944 | 888 |
+[main]     | Personal or payday loan | 507 | 433 | 639 | 608 |
+[main]     | Student loan | 350 | 232 | 498 | 405 |
+[main]     | Vehicle loan or lease | 565 | 487 | 706 | 661 |
+[main]     
+[main]     ## Staff for that week
+[main]     
+[main]     | team | agents |
+[main]     |---|---|
+[main]     | Credit and collections | 705 |
+[main]     | Cards and deposits | 85 |
+[main]     | Lending | 50 |
+[main]     | Generalists | 0 |
+[main]     | Cost for the week | $1,176,000 |
+[main]     
+[main]     ## Scoreboard: logged forecasts whose real count has arrived
+[main]     
+[main]     | h | forecasts_scored | wape_pct | inside_range_pct | at_or_under_level_pct |
+[main]     |---|---|---|---|---|
+[main]     | 1 | 108 | 4.6 | 90.7 | 83.3 |
+[main]     | 2 | 99 | 5.9 | 90.9 | 80.8 |
+[main]     | 4 | 81 | 7.9 | 91.4 | 81.5 |
+[main]     | 6 | 63 | 9.7 | 90.5 | 73.0 |
+[main]     | 8 | 45 | 12.1 | 93.3 | 73.3 |
+[main]     
+[main] DONE step 7: the rehearsal's page: 0 s
+[main] ALL STEPS OF THIS PART DONE in 309 s
+----------------------------------------------------------------------------------------------------
+part    seconds  status                 step
+main          0  ok                     versions
+main         28  ok                     step 7: the real weekly run, at the service level in settings.json
+main          0  ok                     step 7: the weekly page
+main          4  ok                     step 2 again: the newest weeks as stored
+main          4  ok                     step A0 again, on the counts just fetched
+main        217  ok                     step 6: back-test again, on the counts just fetched
+main          4  ok                     step 6: scores again
+main         29  ok                     step 6: staffing study again
+main         23  ok                     step 7: rehearsal of the last 12 weekly runs
+main          0  ok                     step 7: the rehearsal's page
+run_all.py ended after 309 s: every step passed.
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       hierarchical seed 1: gap +0.06 points, small units -0.69, weekly total -1.40
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]     NUTS[nutpie]: [a_mean, a_sd, b_mean, b_sd, a_raw, b_raw, beta, s_mean, s_sd, log_spread]
+[units]       hierarchical seed 2: gap +0.06 points, small units -0.70, weekly total -1.39
+[units]     wrote results\seed_check.md
+[units] DONE step A3: seed check: 1469 s
+[units] START step A3: my run beside the reference run: units\.venv\Scripts\python.exe units\06_compare.py
+[units]     wrote results\compare.md
+[units]                      table  numbers  same  moved_random_draw  moved_no_random_draw  missing note
+[units]      scores_overall_h6.csv       20    18                  2                     0        0
+[units]        scores_total_h6.csv       16    16                  0                     0        0
+[units]      scores_by_size_h6.csv       60    58                  2                     0        0
+[units]          scores_gap_h6.csv       39    39                  0                     0        0
+[units]             pooling_h6.csv       18    18                  0                     0        0
+[units]               new_unit.csv       80    66                 14                     0        0
+[units]     seed_check_summary.csv       22    21                  1                     0        0
+[units]     library_range_held.csv       16    16                  0                     0        0
+[units] DONE step A3: my run beside the reference run: 2 s
+[units] ALL STEPS OF THIS PART DONE in 2587 s
+----------------------------------------------------------------------------------------------------
+part    seconds  status                 step
+units         0  ok                     versions
+units        18  ok                     step A1: tests of the add-on (28 expected)
+units       568  ok                     step A2: back-test, four methods
+units         3  ok                     step A2: scores
+units        97  ok                     step A3: the library's own range
+units       430  ok                     step A3: units with 12 weeks of history
+units      1469  ok                     step A3: seed check
+units         2  ok                     step A3: my run beside the reference run
+main          0  ok                     versions
+main          8  ok                     step 1: tests of the main project (20 expected)
+main          4  ok                     step A0: the old spike guard beside the new one, week by week
+main        231  ok                     reference check: back-test on the counts as stored
+main          5  ok                     reference check: scores
+main         39  ok                     reference check: staffing study
+main          0  ok                     reference check: keep these tables
+main          6  ok                     step 2: fetch the newest 4 weeks
+main          4  ok                     step A0 again, on the counts just fetched
+main          4  ok                     step 2: the newest weeks as stored
+main        296  ok                     step 4: back-test
+main          4  ok                     step 4: scores
+main         39  ok                     step 5: staffing study
+run_all.py ended after 2587 s: every step passed.

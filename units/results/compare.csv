@@ -1,0 +1,272 @@
+table,row,column,reference,mine,difference,verdict
+scores_overall_h6.csv,Count model for each unit alone,error_pct_of_volume,12.608129700313857,12.608129700313825,-3.197442310920451e-14,same
+scores_overall_h6.csv,Count model for each unit alone,median_unit_error_pct,15.645526565819264,15.645526565819184,-7.993605777301127e-14,same
+scores_overall_h6.csv,Count model for each unit alone,bias_pct,-5.686980378881314,-5.686980378881205,1.092459456231154e-13,same
+scores_overall_h6.csv,Count model for each unit alone,range_held_pct,74.04474610356964,74.04474610356964,0.0,same
+scores_overall_h6.csv,Count model for each unit alone,median_range_width_pct,48.59448461143376,48.59448461143376,0.0,same
+scores_overall_h6.csv,Hierarchical count model (PyMC),error_pct_of_volume,10.7399036718978,10.737933869345095,-0.0019698025527041807,same
+scores_overall_h6.csv,Hierarchical count model (PyMC),median_unit_error_pct,12.601173417489022,12.60795351198161,0.0067800944925870965,same
+scores_overall_h6.csv,Hierarchical count model (PyMC),bias_pct,-0.3521324805681524,-0.353209260629338,-0.0010767800611856115,same
+scores_overall_h6.csv,Hierarchical count model (PyMC),range_held_pct,85.8848667672197,85.93514328808446,0.05027652086475598,"moved, random draw"
+scores_overall_h6.csv,Hierarchical count model (PyMC),median_range_width_pct,50.65500684002997,50.825548851410296,0.1705420113803271,"moved, random draw"
+scores_overall_h6.csv,Last 4 weeks (baseline),error_pct_of_volume,10.67668378642786,10.67668378642786,0.0,same
+scores_overall_h6.csv,Last 4 weeks (baseline),median_unit_error_pct,12.921367818087138,12.921367818087138,0.0,same
+scores_overall_h6.csv,Last 4 weeks (baseline),bias_pct,-7.050662591974385,-7.050662591974385,0.0,same
+scores_overall_h6.csv,Last 4 weeks (baseline),range_held_pct,87.54399195575667,87.54399195575667,0.0,same
+scores_overall_h6.csv,Last 4 weeks (baseline),median_range_width_pct,53.10931947625716,53.10931947625716,0.0,same
+scores_overall_h6.csv,One LightGBM model for all units (mlforecast),error_pct_of_volume,10.580141491297685,10.580141491297685,0.0,same
+scores_overall_h6.csv,One LightGBM model for all units (mlforecast),median_unit_error_pct,13.329971273026668,13.329971273026668,0.0,same
+scores_overall_h6.csv,One LightGBM model for all units (mlforecast),bias_pct,0.3976589615914075,0.3976589615914075,0.0,same
+scores_overall_h6.csv,One LightGBM model for all units (mlforecast),range_held_pct,76.91050779286074,76.91050779286074,0.0,same
+scores_overall_h6.csv,One LightGBM model for all units (mlforecast),median_range_width_pct,45.889812969193,45.889812969193,0.0,same
+scores_total_h6.csv,Count model for each unit alone,error_pct_of_total,10.5086498352439,10.50864983524386,-4.085620730620576e-14,same
+scores_total_h6.csv,Count model for each unit alone,bias_pct,-5.686980378881314,-5.686980378881206,1.0835776720341528e-13,same
+scores_total_h6.csv,Count model for each unit alone,weeks_forecast_too_low,110.0,110.0,0.0,same
+scores_total_h6.csv,Count model for each unit alone,of_weeks,156.0,156.0,0.0,same
+scores_total_h6.csv,Hierarchical count model (PyMC),error_pct_of_total,7.764404688147682,7.759809925763804,-0.004594762383877793,same
+scores_total_h6.csv,Hierarchical count model (PyMC),bias_pct,-0.3521324805681524,-0.3532092606293392,-0.0010767800611868328,same
+scores_total_h6.csv,Hierarchical count model (PyMC),weeks_forecast_too_low,87.0,87.0,0.0,same
+scores_total_h6.csv,Hierarchical count model (PyMC),of_weeks,156.0,156.0,0.0,same
+scores_total_h6.csv,Last 4 weeks (baseline),error_pct_of_total,9.15507923759423,9.15507923759423,0.0,same
+scores_total_h6.csv,Last 4 weeks (baseline),bias_pct,-7.050662591974385,-7.050662591974385,0.0,same
+scores_total_h6.csv,Last 4 weeks (baseline),weeks_forecast_too_low,132.0,132.0,0.0,same
+scores_total_h6.csv,Last 4 weeks (baseline),of_weeks,156.0,156.0,0.0,same
+scores_total_h6.csv,One LightGBM model for all units (mlforecast),error_pct_of_total,8.879080943657856,8.879080943657856,0.0,same
+scores_total_h6.csv,One LightGBM model for all units (mlforecast),bias_pct,0.3976589615914075,0.3976589615914075,0.0,same
+scores_total_h6.csv,One LightGBM model for all units (mlforecast),weeks_forecast_too_low,86.0,86.0,0.0,same
+scores_total_h6.csv,One LightGBM model for all units (mlforecast),of_weeks,156.0,156.0,0.0,same
+scores_by_size_h6.csv,"large, Count model for each unit alone",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"large, Count model for each unit alone",median_weekly_count,3079.0,3079.0,0.0,same
+scores_by_size_h6.csv,"large, Count model for each unit alone",error_pct_of_volume,12.004572163330998,12.004572163330964,-3.375077994860476e-14,same
+scores_by_size_h6.csv,"large, Count model for each unit alone",median_unit_error_pct,12.962723359983878,12.962723359983617,-2.611244553918368e-13,same
+scores_by_size_h6.csv,"large, Count model for each unit alone",range_held_pct,67.72247360482655,67.72247360482655,0.0,same
+scores_by_size_h6.csv,"large, Hierarchical count model (PyMC)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"large, Hierarchical count model (PyMC)",median_weekly_count,3079.0,3079.0,0.0,same
+scores_by_size_h6.csv,"large, Hierarchical count model (PyMC)",error_pct_of_volume,10.281594738506016,10.278481812496125,-0.0031129260098907707,same
+scores_by_size_h6.csv,"large, Hierarchical count model (PyMC)",median_unit_error_pct,10.491708966701168,10.494477051286498,0.0027680845853303992,same
+scores_by_size_h6.csv,"large, Hierarchical count model (PyMC)",range_held_pct,83.52187028657617,83.55957767722474,0.03770739064856343,same
+scores_by_size_h6.csv,"large, Last 4 weeks (baseline)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"large, Last 4 weeks (baseline)",median_weekly_count,3079.0,3079.0,0.0,same
+scores_by_size_h6.csv,"large, Last 4 weeks (baseline)",error_pct_of_volume,10.098253681136123,10.098253681136123,0.0,same
+scores_by_size_h6.csv,"large, Last 4 weeks (baseline)",median_unit_error_pct,10.59517565869653,10.59517565869653,0.0,same
+scores_by_size_h6.csv,"large, Last 4 weeks (baseline)",range_held_pct,86.08597285067874,86.08597285067874,0.0,same
+scores_by_size_h6.csv,"large, One LightGBM model for all units (mlforecast)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"large, One LightGBM model for all units (mlforecast)",median_weekly_count,3079.0,3079.0,0.0,same
+scores_by_size_h6.csv,"large, One LightGBM model for all units (mlforecast)",error_pct_of_volume,9.922266997438085,9.922266997438085,0.0,same
+scores_by_size_h6.csv,"large, One LightGBM model for all units (mlforecast)",median_unit_error_pct,10.506099139027093,10.506099139027093,0.0,same
+scores_by_size_h6.csv,"large, One LightGBM model for all units (mlforecast)",range_held_pct,72.85067873303167,72.85067873303167,0.0,same
+scores_by_size_h6.csv,"medium, Count model for each unit alone",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"medium, Count model for each unit alone",median_weekly_count,637.5,637.5,0.0,same
+scores_by_size_h6.csv,"medium, Count model for each unit alone",error_pct_of_volume,15.179533157294008,15.179533157294005,-3.552713678800501e-15,same
+scores_by_size_h6.csv,"medium, Count model for each unit alone",median_unit_error_pct,15.326932743966534,15.326932743966632,9.769962616701378e-14,same
+scores_by_size_h6.csv,"medium, Count model for each unit alone",range_held_pct,74.47209653092006,74.47209653092006,0.0,same
+scores_by_size_h6.csv,"medium, Hierarchical count model (PyMC)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"medium, Hierarchical count model (PyMC)",median_weekly_count,637.5,637.5,0.0,same
+scores_by_size_h6.csv,"medium, Hierarchical count model (PyMC)",error_pct_of_volume,12.43652489173424,12.440868480765884,0.004343589031643447,same
+scores_by_size_h6.csv,"medium, Hierarchical count model (PyMC)",median_unit_error_pct,12.601173417489022,12.60795351198161,0.0067800944925870965,same
+scores_by_size_h6.csv,"medium, Hierarchical count model (PyMC)",range_held_pct,87.55656108597285,87.74509803921569,0.18853695324284558,"moved, random draw"
+scores_by_size_h6.csv,"medium, Last 4 weeks (baseline)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"medium, Last 4 weeks (baseline)",median_weekly_count,637.5,637.5,0.0,same
+scores_by_size_h6.csv,"medium, Last 4 weeks (baseline)",error_pct_of_volume,12.987232933182488,12.987232933182488,0.0,same
+scores_by_size_h6.csv,"medium, Last 4 weeks (baseline)",median_unit_error_pct,12.807661305439956,12.807661305439956,0.0,same
+scores_by_size_h6.csv,"medium, Last 4 weeks (baseline)",range_held_pct,88.15987933634992,88.15987933634992,0.0,same
+scores_by_size_h6.csv,"medium, One LightGBM model for all units (mlforecast)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"medium, One LightGBM model for all units (mlforecast)",median_weekly_count,637.5,637.5,0.0,same
+scores_by_size_h6.csv,"medium, One LightGBM model for all units (mlforecast)",error_pct_of_volume,13.10611418306467,13.10611418306467,0.0,same
+scores_by_size_h6.csv,"medium, One LightGBM model for all units (mlforecast)",median_unit_error_pct,13.329971273026668,13.329971273026668,0.0,same
+scores_by_size_h6.csv,"medium, One LightGBM model for all units (mlforecast)",range_held_pct,77.71493212669684,77.71493212669684,0.0,same
+scores_by_size_h6.csv,"small, Count model for each unit alone",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"small, Count model for each unit alone",median_weekly_count,85.5,85.5,0.0,same
+scores_by_size_h6.csv,"small, Count model for each unit alone",error_pct_of_volume,20.18859585867228,20.188595858672304,2.4868995751603507e-14,same
+scores_by_size_h6.csv,"small, Count model for each unit alone",median_unit_error_pct,21.88040733088585,21.88040733088585,0.0,same
+scores_by_size_h6.csv,"small, Count model for each unit alone",range_held_pct,79.93966817496229,79.93966817496229,0.0,same
+scores_by_size_h6.csv,"small, Hierarchical count model (PyMC)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"small, Hierarchical count model (PyMC)",median_weekly_count,85.5,85.5,0.0,same
+scores_by_size_h6.csv,"small, Hierarchical count model (PyMC)",error_pct_of_volume,18.361479458644204,18.36334918267936,0.0018697240351563948,same
+scores_by_size_h6.csv,"small, Hierarchical count model (PyMC)",median_unit_error_pct,21.496845831252145,21.49533719068587,-0.0015086405662749769,same
+scores_by_size_h6.csv,"small, Hierarchical count model (PyMC)",range_held_pct,86.57616892911011,86.50075414781297,-0.07541478129714108,"moved, random draw"
+scores_by_size_h6.csv,"small, Last 4 weeks (baseline)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"small, Last 4 weeks (baseline)",median_weekly_count,85.5,85.5,0.0,same
+scores_by_size_h6.csv,"small, Last 4 weeks (baseline)",error_pct_of_volume,19.062411999757607,19.062411999757607,0.0,same
+scores_by_size_h6.csv,"small, Last 4 weeks (baseline)",median_unit_error_pct,21.858134155744025,21.858134155744025,0.0,same
+scores_by_size_h6.csv,"small, Last 4 weeks (baseline)",range_held_pct,88.38612368024133,88.38612368024133,0.0,same
+scores_by_size_h6.csv,"small, One LightGBM model for all units (mlforecast)",units,17.0,17.0,0.0,same
+scores_by_size_h6.csv,"small, One LightGBM model for all units (mlforecast)",median_weekly_count,85.5,85.5,0.0,same
+scores_by_size_h6.csv,"small, One LightGBM model for all units (mlforecast)",error_pct_of_volume,20.86035543380846,20.86035543380846,0.0,same
+scores_by_size_h6.csv,"small, One LightGBM model for all units (mlforecast)",median_unit_error_pct,23.39434849926416,23.39434849926416,0.0,same
+scores_by_size_h6.csv,"small, One LightGBM model for all units (mlforecast)",range_held_pct,80.1659125188537,80.1659125188537,0.0,same
+scores_gap_h6.csv,"Count model for each unit alone, all units",gap_points,1.931445913885996,1.9314459138859648,-3.1308289294429414e-14,same
+scores_gap_h6.csv,"Count model for each unit alone, all units",interval_low,-0.1066958204941001,-0.1066958204941465,-4.639344464152373e-14,same
+scores_gap_h6.csv,"Count model for each unit alone, all units",interval_high,4.509774763830332,4.509774763830263,-6.838973831690964e-14,same
+scores_gap_h6.csv,"Count model for each unit alone, all units",units_better_than_baseline,6.0,6.0,0.0,same
+scores_gap_h6.csv,"Count model for each unit alone, all units",of,51.0,51.0,0.0,same
+scores_gap_h6.csv,"Count model for each unit alone, small units",gap_points,1.12618385891467,1.1261838589146922,2.220446049250313e-14,same
+scores_gap_h6.csv,"Count model for each unit alone, small units",interval_low,0.032457957733749,0.0324579577337827,3.36952687973735e-14,same
+scores_gap_h6.csv,"Count model for each unit alone, small units",interval_high,1.927660700675965,1.9276607006759796,1.4654943925052066e-14,same
+scores_gap_h6.csv,"Count model for each unit alone, small units",units_better_than_baseline,5.0,5.0,0.0,same
+scores_gap_h6.csv,"Count model for each unit alone, small units",of,17.0,17.0,0.0,same
+scores_gap_h6.csv,"Count model for each unit alone, the weekly total",gap_points,1.3535705976496712,1.3535705976496324,-3.885780586188048e-14,same
+scores_gap_h6.csv,"Count model for each unit alone, the weekly total",interval_low,-1.0899897539293433,-1.0899897539293184,2.4868995751603507e-14,same
+scores_gap_h6.csv,"Count model for each unit alone, the weekly total",interval_high,4.458841479441596,4.45884147944146,-1.3589129821411916e-13,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), all units",gap_points,0.0632198854699422,0.0612500829172357,-0.0019698025527064983,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), all units",interval_low,-1.7297806492166614,-1.7312806342947007,-0.0014999850780392787,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), all units",interval_high,1.777787412546101,1.7712975800932138,-0.006489832452887256,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), all units",units_better_than_baseline,34.0,34.0,0.0,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), all units",of,51.0,51.0,0.0,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), small units",gap_points,-0.7009325411134054,-0.699062817078247,0.0018697240351583932,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), small units",interval_low,-1.4770173186960838,-1.4711071486904996,0.005910170005584137,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), small units",interval_high,0.0543923328875742,0.0526501358008823,-0.0017421970866919045,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), small units",units_better_than_baseline,15.0,15.0,0.0,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), small units",of,17.0,17.0,0.0,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), the weekly total",gap_points,-1.390674549446551,-1.3952693118304245,-0.004594762383873574,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), the weekly total",interval_low,-3.587104898517869,-3.59260300200556,-0.005498103487691086,same
+scores_gap_h6.csv,"Hierarchical count model (PyMC), the weekly total",interval_high,0.8509252055697287,0.8427210468129891,-0.008204158756739632,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), all units",gap_points,-0.0965422951301794,-0.0965422951301794,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), all units",interval_low,-1.9298207729459984,-1.9298207729459984,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), all units",interval_high,1.6744761496257303,1.6744761496257303,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), all units",units_better_than_baseline,12.0,12.0,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), all units",of,51.0,51.0,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), small units",gap_points,1.797943434050855,1.797943434050855,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), small units",interval_low,0.4916170955236781,0.4916170955236781,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), small units",interval_high,3.2161361379363376,3.2161361379363376,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), small units",units_better_than_baseline,1.0,1.0,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), small units",of,17.0,17.0,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), the weekly total",gap_points,-0.2759982939363734,-0.2759982939363734,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), the weekly total",interval_low,-2.5887549962611627,-2.5887549962611627,0.0,same
+scores_gap_h6.csv,"One LightGBM model for all units (mlforecast), the weekly total",interval_high,1.879782984080444,1.879782984080444,0.0,same
+pooling_h6.csv,all units,slope_spread_alone,0.0432777932195972,0.0432777932195972,0.0,same
+pooling_h6.csv,all units,slope_spread_pooled,0.0168743053971945,0.01668835771316,-0.000185947684034498,same
+pooling_h6.csv,all units,lowest_alone,0.765386000924015,0.7653860009240153,3.3306690738754696e-16,same
+pooling_h6.csv,all units,highest_alone,1.0053088205875418,1.0053088205875425,6.661338147750939e-16,same
+pooling_h6.csv,all units,lowest_pooled,0.9063404346515256,0.9074240351375672,0.0010836004860416137,same
+pooling_h6.csv,all units,highest_pooled,0.9860742054491012,0.9862362930420632,0.00016208759296199027,same
+pooling_h6.csv,large units,slope_spread_alone,0.0217380605263523,0.0217380605263529,6.002143226879753e-16,same
+pooling_h6.csv,large units,slope_spread_pooled,0.0140383978947759,0.0139903643689356,-4.803352584029953e-05,same
+pooling_h6.csv,large units,lowest_alone,0.9122836244497026,0.912283624449702,-5.551115123125783e-16,same
+pooling_h6.csv,large units,highest_alone,0.9814843852642424,0.9814843852642424,0.0,same
+pooling_h6.csv,large units,lowest_pooled,0.92185404591486,0.9219116810869168,5.7635172056813566e-05,same
+pooling_h6.csv,large units,highest_pooled,0.968184682912948,0.968154454514888,-3.0228398059994888e-05,same
+pooling_h6.csv,small units,slope_spread_alone,0.0591975469943673,0.0591975469943672,-9.71445146547012e-17,same
+pooling_h6.csv,small units,slope_spread_pooled,0.0126204983126757,0.0122923182056576,-0.0003281801070181001,same
+pooling_h6.csv,small units,lowest_alone,0.765386000924015,0.7653860009240153,3.3306690738754696e-16,same
+pooling_h6.csv,small units,highest_alone,1.0033913905431202,1.0033913905431204,2.220446049250313e-16,same
+pooling_h6.csv,small units,lowest_pooled,0.9063404346515256,0.9074240351375672,0.0010836004860416137,same
+pooling_h6.csv,small units,highest_pooled,0.9625919991643502,0.962112814251193,-0.0004791849131572379,same
+new_unit.csv,"all nine, For reference, full history: Hierarchical count model (PyMC)",error_pct_of_volume,10.175230335463189,10.180352965785213,0.00512263032202398,same
+new_unit.csv,"all nine, For reference, full history: Hierarchical count model (PyMC)",median_unit_error_pct,11.233844950298922,11.235043130249798,0.0011981799508760105,same
+new_unit.csv,"all nine, For reference, full history: Hierarchical count model (PyMC)",bias_pct,-2.469146172192204,-2.4740410111237274,-0.0048948389315235374,same
+new_unit.csv,"all nine, For reference, full history: Hierarchical count model (PyMC)",range_held_pct,84.97150997150997,85.25641025641025,0.2849002849002744,"moved, random draw"
+new_unit.csv,"all nine, For reference, full history: Hierarchical count model (PyMC)",median_range_width_pct,48.15041437745176,48.15505584307751,0.004641465625752517,same
+new_unit.csv,"all nine, For reference, full history: Last 4 weeks (baseline)",error_pct_of_volume,10.17730795828276,10.17730795828276,0.0,same
+new_unit.csv,"all nine, For reference, full history: Last 4 weeks (baseline)",median_unit_error_pct,11.623540015773465,11.623540015773465,0.0,same
+new_unit.csv,"all nine, For reference, full history: Last 4 weeks (baseline)",bias_pct,-7.175380978676819,-7.175380978676819,0.0,same
+new_unit.csv,"all nine, For reference, full history: Last 4 weeks (baseline)",range_held_pct,87.96296296296296,87.96296296296296,0.0,same
+new_unit.csv,"all nine, For reference, full history: Last 4 weeks (baseline)",median_range_width_pct,49.79963965402572,49.79963965402572,0.0,same
+new_unit.csv,"all nine, Hierarchical model, 12 weeks of the unit",error_pct_of_volume,10.140769364509556,10.13961029192324,-0.0011590725863150908,same
+new_unit.csv,"all nine, Hierarchical model, 12 weeks of the unit",median_unit_error_pct,11.780532194089204,11.789632958977666,0.00910076488846201,same
+new_unit.csv,"all nine, Hierarchical model, 12 weeks of the unit",bias_pct,-0.6124604474154219,-0.6068154788818552,0.005644968533566774,same
+new_unit.csv,"all nine, Hierarchical model, 12 weeks of the unit",range_held_pct,83.33333333333334,83.26210826210826,-0.07122507122508637,"moved, random draw"
+new_unit.csv,"all nine, Hierarchical model, 12 weeks of the unit",median_range_width_pct,49.50027685492806,49.25522248971035,-0.24505436521771173,"moved, random draw"
+new_unit.csv,"all nine, Last 4 weeks, range pooled from the other units",error_pct_of_volume,10.17730795828276,10.17730795828276,0.0,same
+new_unit.csv,"all nine, Last 4 weeks, range pooled from the other units",median_unit_error_pct,11.623540015773465,11.623540015773465,0.0,same
+new_unit.csv,"all nine, Last 4 weeks, range pooled from the other units",bias_pct,-7.175380978676819,-7.175380978676819,0.0,same
+new_unit.csv,"all nine, Last 4 weeks, range pooled from the other units",range_held_pct,88.31908831908832,88.31908831908832,0.0,same
+new_unit.csv,"all nine, Last 4 weeks, range pooled from the other units",median_range_width_pct,64.05815344652717,64.05815344652717,0.0,same
+new_unit.csv,"large, For reference, full history: Hierarchical count model (PyMC)",error_pct_of_volume,10.065814927498115,10.070306050449265,0.0044911229511495065,same
+new_unit.csv,"large, For reference, full history: Hierarchical count model (PyMC)",median_unit_error_pct,9.507077924445042,9.50725914580324,0.00018122135819709229,same
+new_unit.csv,"large, For reference, full history: Hierarchical count model (PyMC)",bias_pct,-2.932520753401564,-2.9382750855567923,-0.005754332155228248,same
+new_unit.csv,"large, For reference, full history: Hierarchical count model (PyMC)",range_held_pct,80.34188034188034,80.55555555555556,0.21367521367521647,"moved, random draw"
+new_unit.csv,"large, For reference, full history: Hierarchical count model (PyMC)",median_range_width_pct,35.285734532716894,35.344028429290034,0.0582938965731401,"moved, random draw"
+new_unit.csv,"large, For reference, full history: Last 4 weeks (baseline)",error_pct_of_volume,9.99089416743821,9.99089416743821,0.0,same
+new_unit.csv,"large, For reference, full history: Last 4 weeks (baseline)",median_unit_error_pct,10.006370256692389,10.006370256692389,0.0,same
+new_unit.csv,"large, For reference, full history: Last 4 weeks (baseline)",bias_pct,-7.331748306800649,-7.331748306800649,0.0,same
+new_unit.csv,"large, For reference, full history: Last 4 weeks (baseline)",range_held_pct,87.6068376068376,87.6068376068376,0.0,same
+new_unit.csv,"large, For reference, full history: Last 4 weeks (baseline)",median_range_width_pct,33.7307812972514,33.7307812972514,0.0,same
+new_unit.csv,"large, Hierarchical model, 12 weeks of the unit",error_pct_of_volume,9.828997421003368,9.826617081738902,-0.0023803392644659027,same
+new_unit.csv,"large, Hierarchical model, 12 weeks of the unit",median_unit_error_pct,10.159015036907256,10.162014886058202,0.002999849150945977,same
+new_unit.csv,"large, Hierarchical model, 12 weeks of the unit",bias_pct,-1.3733399503069257,-1.3676167422206706,0.005723208086255038,same
+new_unit.csv,"large, Hierarchical model, 12 weeks of the unit",range_held_pct,85.8974358974359,85.8974358974359,0.0,same
+new_unit.csv,"large, Hierarchical model, 12 weeks of the unit",median_range_width_pct,42.024821720874506,41.45037567533612,-0.5744460455383873,"moved, random draw"
+new_unit.csv,"large, Last 4 weeks, range pooled from the other units",error_pct_of_volume,9.99089416743821,9.99089416743821,0.0,same
+new_unit.csv,"large, Last 4 weeks, range pooled from the other units",median_unit_error_pct,10.006370256692389,10.006370256692389,0.0,same
+new_unit.csv,"large, Last 4 weeks, range pooled from the other units",bias_pct,-7.331748306800649,-7.331748306800649,0.0,same
+new_unit.csv,"large, Last 4 weeks, range pooled from the other units",range_held_pct,97.64957264957263,97.64957264957263,0.0,same
+new_unit.csv,"large, Last 4 weeks, range pooled from the other units",median_range_width_pct,63.37742006418173,63.37742006418173,0.0,same
+new_unit.csv,"medium, For reference, full history: Hierarchical count model (PyMC)",error_pct_of_volume,10.385750165310576,10.39583745082179,0.010087285511215072,same
+new_unit.csv,"medium, For reference, full history: Hierarchical count model (PyMC)",median_unit_error_pct,11.233844950298922,11.235043130249798,0.0011981799508760105,same
+new_unit.csv,"medium, For reference, full history: Hierarchical count model (PyMC)",bias_pct,1.2155506681247696,1.2174769015736755,0.0019262334489058563,same
+new_unit.csv,"medium, For reference, full history: Hierarchical count model (PyMC)",range_held_pct,90.8119658119658,91.02564102564102,0.21367521367521647,"moved, random draw"
+new_unit.csv,"medium, For reference, full history: Hierarchical count model (PyMC)",median_range_width_pct,48.62570828293119,48.87239340180517,0.2466851188739767,"moved, random draw"
+new_unit.csv,"medium, For reference, full history: Last 4 weeks (baseline)",error_pct_of_volume,10.883229387947782,10.883229387947782,0.0,same
+new_unit.csv,"medium, For reference, full history: Last 4 weeks (baseline)",median_unit_error_pct,11.623540015773465,11.623540015773465,0.0,same
+new_unit.csv,"medium, For reference, full history: Last 4 weeks (baseline)",bias_pct,-5.953426566443342,-5.953426566443342,0.0,same
+new_unit.csv,"medium, For reference, full history: Last 4 weeks (baseline)",range_held_pct,91.23931623931624,91.23931623931624,0.0,same
+new_unit.csv,"medium, For reference, full history: Last 4 weeks (baseline)",median_range_width_pct,49.54654970798328,49.54654970798328,0.0,same
+new_unit.csv,"medium, Hierarchical model, 12 weeks of the unit",error_pct_of_volume,11.83031306253193,11.838983435630936,0.008670373099006312,same
+new_unit.csv,"medium, Hierarchical model, 12 weeks of the unit",median_unit_error_pct,11.780532194089204,11.789632958977666,0.00910076488846201,same
+new_unit.csv,"medium, Hierarchical model, 12 weeks of the unit",bias_pct,5.1334257050219305,5.140520488776627,0.007094783754696188,same
+new_unit.csv,"medium, Hierarchical model, 12 weeks of the unit",range_held_pct,89.1025641025641,88.46153846153845,-0.6410256410256494,"moved, random draw"
+new_unit.csv,"medium, Hierarchical model, 12 weeks of the unit",median_range_width_pct,49.26214992766934,49.159420964438674,-0.1027289632306676,"moved, random draw"
+new_unit.csv,"medium, Last 4 weeks, range pooled from the other units",error_pct_of_volume,10.883229387947782,10.883229387947782,0.0,same
+new_unit.csv,"medium, Last 4 weeks, range pooled from the other units",median_unit_error_pct,11.623540015773465,11.623540015773465,0.0,same
+new_unit.csv,"medium, Last 4 weeks, range pooled from the other units",bias_pct,-5.953426566443342,-5.953426566443342,0.0,same
+new_unit.csv,"medium, Last 4 weeks, range pooled from the other units",range_held_pct,94.017094017094,94.017094017094,0.0,same
+new_unit.csv,"medium, Last 4 weeks, range pooled from the other units",median_range_width_pct,64.4907368677637,64.4907368677637,0.0,same
+new_unit.csv,"small, For reference, full history: Hierarchical count model (PyMC)",error_pct_of_volume,15.307196327225494,15.3159639028967,0.008767575671205563,same
+new_unit.csv,"small, For reference, full history: Hierarchical count model (PyMC)",median_unit_error_pct,16.28052626213952,16.286837026136784,0.006310763997262825,same
+new_unit.csv,"small, For reference, full history: Hierarchical count model (PyMC)",bias_pct,-0.0844295073167001,-0.0848074475590934,-0.00037794024239330704,same
+new_unit.csv,"small, For reference, full history: Hierarchical count model (PyMC)",range_held_pct,83.76068376068376,84.1880341880342,0.42735042735043294,"moved, random draw"
+new_unit.csv,"small, For reference, full history: Hierarchical count model (PyMC)",median_range_width_pct,66.76891615541922,66.66666666666666,-0.10224948875256246,"moved, random draw"
+new_unit.csv,"small, For reference, full history: Last 4 weeks (baseline)",error_pct_of_volume,16.515211068312237,16.515211068312237,0.0,same
+new_unit.csv,"small, For reference, full history: Last 4 weeks (baseline)",median_unit_error_pct,17.21162027470524,17.21162027470524,0.0,same
+new_unit.csv,"small, For reference, full history: Last 4 weeks (baseline)",bias_pct,-6.221995126169326,-6.221995126169326,0.0,same
+new_unit.csv,"small, For reference, full history: Last 4 weeks (baseline)",range_held_pct,85.04273504273505,85.04273504273505,0.0,same
+new_unit.csv,"small, For reference, full history: Last 4 weeks (baseline)",median_range_width_pct,76.62202956914457,76.62202956914457,0.0,same
+new_unit.csv,"small, Hierarchical model, 12 weeks of the unit",error_pct_of_volume,17.215328716965217,17.219636763334353,0.004308046369136065,same
+new_unit.csv,"small, Hierarchical model, 12 weeks of the unit",median_unit_error_pct,17.15095868066593,17.157489971570612,0.0065312909046824075,same
+new_unit.csv,"small, Hierarchical model, 12 weeks of the unit",bias_pct,5.412952905067709,5.403841922301343,-0.009110982766366682,same
+new_unit.csv,"small, Hierarchical model, 12 weeks of the unit",range_held_pct,75.0,75.42735042735043,0.42735042735043294,"moved, random draw"
+new_unit.csv,"small, Hierarchical model, 12 weeks of the unit",median_range_width_pct,65.51185879757327,65.33279978658129,-0.17905901099197763,"moved, random draw"
+new_unit.csv,"small, Last 4 weeks, range pooled from the other units",error_pct_of_volume,16.515211068312237,16.515211068312237,0.0,same
+new_unit.csv,"small, Last 4 weeks, range pooled from the other units",median_unit_error_pct,17.21162027470524,17.21162027470524,0.0,same
+new_unit.csv,"small, Last 4 weeks, range pooled from the other units",bias_pct,-6.221995126169326,-6.221995126169326,0.0,same
+new_unit.csv,"small, Last 4 weeks, range pooled from the other units",range_held_pct,73.29059829059828,73.29059829059828,0.0,same
+new_unit.csv,"small, Last 4 weeks, range pooled from the other units",median_range_width_pct,65.12787301430967,65.12787301430967,0.0,same
+seed_check_summary.csv,Hierarchical count model (PyMC),seeds,3.0,3.0,0.0,same
+seed_check_summary.csv,Hierarchical count model (PyMC),gap_lowest,0.0592830182931394,0.0550509544188893,-0.004232063874250104,same
+seed_check_summary.csv,Hierarchical count model (PyMC),gap_highest,0.0634414170253339,0.0612500829172357,-0.0021913341080982,same
+seed_check_summary.csv,Hierarchical count model (PyMC),small_gap_lowest,-0.7009325411134054,-0.7027209084415703,-0.001788367328164897,same
+seed_check_summary.csv,Hierarchical count model (PyMC),small_gap_highest,-0.6975066125641999,-0.6934904413580134,0.00401617120618647,same
+seed_check_summary.csv,Hierarchical count model (PyMC),total_gap_lowest,-1.3942397123070354,-1.4027349277214238,-0.008495215414388468,same
+seed_check_summary.csv,Hierarchical count model (PyMC),total_gap_highest,-1.3906745494465476,-1.3935892252013096,-0.0029146757547620084,same
+seed_check_summary.csv,Hierarchical count model (PyMC),bias_lowest,-0.3633949316370233,-0.3605204755045709,0.0028744561324524076,same
+seed_check_summary.csv,Hierarchical count model (PyMC),bias_highest,-0.351458905167225,-0.3513511069228571,0.00010779824436790708,same
+seed_check_summary.csv,Hierarchical count model (PyMC),range_held_lowest,85.74660633484163,85.70889894419305,-0.03770739064857764,same
+seed_check_summary.csv,Hierarchical count model (PyMC),range_held_highest,85.8848667672197,85.93514328808446,0.05027652086475598,"moved, random draw"
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),seeds,5.0,5.0,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),gap_lowest,-0.2206443341830427,-0.2206443341830427,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),gap_highest,-0.0965422951301767,-0.0965422951301767,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),small_gap_lowest,1.756637147116416,1.756637147116416,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),small_gap_highest,1.954450930767199,1.954450930767199,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),total_gap_lowest,-0.3819265020655873,-0.3819265020655873,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),total_gap_highest,-0.2626680073528735,-0.2626680073528735,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),bias_lowest,0.2640805401566397,0.2640805401566396,-5.551115123125783e-17,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),bias_highest,0.4225211039682482,0.4225211039682482,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),range_held_lowest,76.50829562594268,76.50829562594268,0.0,same
+seed_check_summary.csv,One LightGBM model for all units (mlforecast),range_held_highest,77.14932126696833,77.14932126696833,0.0,same
+library_range_held.csv,all units,library_at_refit_weeks,63.725490196078425,63.725490196078425,0.0,same
+library_range_held.csv,all units,library_between_refits,70.60185185185185,70.60185185185185,0.0,same
+library_range_held.csv,all units,library_all_weeks,70.07290095525389,70.07290095525389,0.0,same
+library_range_held.csv,all units,add_on_all_weeks,76.91050779286074,76.91050779286074,0.0,same
+library_range_held.csv,large,library_at_refit_weeks,59.80392156862745,59.80392156862745,0.0,same
+library_range_held.csv,large,library_between_refits,38.76633986928105,38.76633986928105,0.0,same
+library_range_held.csv,large,library_all_weeks,40.38461538461539,40.38461538461539,0.0,same
+library_range_held.csv,large,add_on_all_weeks,72.85067873303167,72.85067873303167,0.0,same
+library_range_held.csv,medium,library_at_refit_weeks,66.17647058823529,66.17647058823529,0.0,same
+library_range_held.csv,medium,library_between_refits,77.49183006535948,77.49183006535948,0.0,same
+library_range_held.csv,medium,library_all_weeks,76.6214177978884,76.6214177978884,0.0,same
+library_range_held.csv,medium,add_on_all_weeks,77.71493212669684,77.71493212669684,0.0,same
+library_range_held.csv,small,library_at_refit_weeks,65.19607843137256,65.19607843137256,0.0,same
+library_range_held.csv,small,library_between_refits,95.54738562091504,95.54738562091504,0.0,same
+library_range_held.csv,small,library_all_weeks,93.21266968325791,93.21266968325791,0.0,same
+library_range_held.csv,small,add_on_all_weeks,80.1659125188537,80.1659125188537,0.0,same

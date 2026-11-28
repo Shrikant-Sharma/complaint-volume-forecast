@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# run_all.py --reference-check keeps a copy of the tables here, to set beside the shipped ones. Not part of the project.
+results/reference_check/

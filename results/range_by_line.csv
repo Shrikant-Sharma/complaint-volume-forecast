@@ -1,0 +1,10 @@
+line,Last 4 weeks,Seasonal baseline,Poisson,Negative binomial
+Credit reporting,83,95,2,78
+Debt collection,73,73,8,74
+Credit card or prepaid card,81,76,21,78
+Checking or savings account,83,74,29,87
+Money transfer or virtual currency,78,74,26,73
+Mortgage,87,84,27,84
+Vehicle loan or lease,90,79,35,86
+Student loan,85,80,22,85
+Personal or payday loan,85,86,40,77

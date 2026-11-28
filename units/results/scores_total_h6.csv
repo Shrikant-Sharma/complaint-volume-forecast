@@ -1,0 +1,5 @@
+method,error_pct_of_total,bias_pct,weeks_forecast_too_low,of_weeks
+Last 4 weeks (baseline),9.15507923759423,-7.050662591974385,132,156
+Count model for each unit alone,10.50864983524386,-5.686980378881206,110,156
+One LightGBM model for all units (mlforecast),8.879080943657856,0.3976589615914075,86,156
+Hierarchical count model (PyMC),7.759809925763804,-0.3532092606293392,87,156

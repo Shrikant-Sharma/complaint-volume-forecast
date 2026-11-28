@@ -1,0 +1,10 @@
+method,compared_on,gap_points,interval_low,interval_high,units_better_than_baseline,of
+Count model for each unit alone,all units,1.9314459138859958,-0.10669582049410017,4.509774763830332,6,51
+Count model for each unit alone,small units,1.12618385891467,0.03245795773374907,1.927660700675965,5,17
+Count model for each unit alone,the weekly total,1.3535705976496712,-1.0899897539293433,4.458841479441596,,
+One LightGBM model for all units (mlforecast),all units,-0.09654229513017948,-1.9298207729459984,1.6744761496257303,12,51
+One LightGBM model for all units (mlforecast),small units,1.7979434340508553,0.49161709552367816,3.2161361379363376,1,17
+One LightGBM model for all units (mlforecast),the weekly total,-0.2759982939363734,-2.5887549962611627,1.8797829840804439,,
+Hierarchical count model (PyMC),all units,0.06321988546994228,-1.7297806492166614,1.777787412546101,34,51
+Hierarchical count model (PyMC),small units,-0.7009325411134054,-1.4770173186960838,0.05439233288757429,15,17
+Hierarchical count model (PyMC),the weekly total,-1.390674549446551,-3.5871048985178695,0.8509252055697287,,

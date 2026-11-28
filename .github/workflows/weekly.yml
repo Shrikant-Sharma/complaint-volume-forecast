@@ -1,0 +1,26 @@
+name: weekly run
+# Every Monday at 14:10 UTC, and by hand from the Actions tab.
+# GitHub pauses a schedule after 60 days with no activity in the repository.
+on:
+  schedule:
+    - cron: "10 14 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python 05_weekly_run.py
+      - name: Keep the counts, the snapshot, the forecast log and the latest page
+        run: |
+          git config user.name "weekly-run"
+          git config user.email "weekly-run@users.noreply.github.com"
+          git add data/weekly_raw.csv data/snapshots.csv data/forecast_log.csv results/latest.md
+          git diff --cached --quiet || git commit -m "Weekly run $(date -u +%Y-%m-%d)"
+          git push

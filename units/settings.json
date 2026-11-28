@@ -1,0 +1,58 @@
+{
+  "mature_lag_weeks": 3,
+  "horizons": [
+    6
+  ],
+  "backtest_weeks": 156,
+  "train_weeks": 156,
+  "refit_every_weeks": 13,
+  "range_level": 0.8,
+  "mlforecast": {
+    "lags": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      13,
+      26,
+      52
+    ],
+    "input_weeks": 208,
+    "range_weeks": 52,
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "seed": 0
+  },
+  "hierarchical": {
+    "sampler": "nutpie",
+    "chains": 4,
+    "tune": 400,
+    "draws": 400,
+    "seed": 0
+  },
+  "seed_check": {
+    "mlforecast_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "hierarchical_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "new_unit": {
+    "weeks_of_history": 12,
+    "units": 9,
+    "seed": 7
+  }
+}

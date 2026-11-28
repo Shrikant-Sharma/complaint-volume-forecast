@@ -1,0 +1,5 @@
+service_level,Last 4 weeks,Last 4 weeks: weeks at or under,Seasonal baseline,Seasonal baseline: weeks at or under,Poisson,Poisson: weeks at or under,Negative binomial,Negative binomial: weeks at or under
+0.5,4.28,45.6,6.58,49.9,4.5,40.0,4.64,38.6
+0.8,3.34,81.1,5.09,82.0,5.52,47.5,3.42,72.4
+0.9,2.5,91.4,3.67,91.0,5.76,51.1,2.51,84.3
+0.95,1.8,95.8,2.57,94.7,5.83,54.7,1.82,89.9
