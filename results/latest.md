@@ -1,18 +1,18 @@
 # Weekly run of 2026-12-01
 
-Counts trusted through the week of 2026-11-02: newer weeks are still filling in. Forecast method for staffing: last_4_weeks. 36 logged forecasts were scored in this run.
+Counts trusted through the week of 2026-11-02: newer weeks are still filling in. Forecast method for staffing: last_4_weeks. 0 logged forecasts were scored in this run.
 
 ## Forecast for the week of 2026-12-14, 6 weeks after the last trusted week
 
 | line | forecast | low | high | plan to (80%) |
 |---|---|---|---|---|
-| Checking or savings account | 2144 | 1914 | 2566 | 2413 |
+| Checking or savings account | 2143 | 1913 | 2565 | 2412 |
 | Credit card or prepaid card | 2457 | 2096 | 2930 | 2816 |
-| Credit reporting | 165424 | 164372 | 203585 | 194614 |
+| Credit reporting | 165156 | 164106 | 203255 | 194299 |
 | Debt collection | 5439 | 4701 | 7209 | 6681 |
-| Money transfer or virtual currency | 920 | 760 | 1107 | 1063 |
+| Money transfer or virtual currency | 919 | 760 | 1107 | 1062 |
 | Mortgage | 792 | 690 | 955 | 899 |
-| Personal or payday loan | 526 | 449 | 663 | 631 |
+| Personal or payday loan | 526 | 450 | 664 | 631 |
 | Student loan | 330 | 219 | 469 | 380 |
 | Vehicle loan or lease | 582 | 502 | 728 | 680 |
 
@@ -20,11 +20,11 @@ Counts trusted through the week of 2026-11-02: newer weeks are still filling in.
 
 | team | agents |
 |---|---|
-| Credit and collections | 723 |
+| Credit and collections | 722 |
 | Cards and deposits | 88 |
 | Lending | 50 |
 | Generalists | 0 |
-| Cost for the week | $1,205,400 |
+| Cost for the week | $1,204,000 |
 
 ## Scoreboard: logged forecasts whose real count has arrived
 
@@ -36,14 +36,14 @@ Counts trusted through the week of 2026-11-02: newer weeks are still filling in.
 
 | age_weeks | mean | count |
 |---|---|---|
-| 0 | 90.0 | 4 |
-| 1 | 95.7 | 4 |
+| 0 | 87.5 | 4 |
+| 1 | 95.4 | 4 |
 | 2 | 99.9 | 4 |
-| 3 | 100.0 | 4 |
+| 3 | 100.4 | 4 |
 | 4 | 101.2 | 4 |
 | 5 | 100.0 | 4 |
-| 6 | 101.3 | 4 |
-| 7 | 100.2 | 4 |
+| 6 | 101.4 | 4 |
+| 7 | 100.4 | 4 |
 | 8 | 100.0 | 4 |
 | 9 | 100.0 | 4 |
 | 10 | 100.0 | 4 |
