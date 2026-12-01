@@ -6,11 +6,13 @@ Time series forecasting of weekly consumer complaint volume by product line, eac
 
 **My decision:** plan staff to the 80% service level. Why, in [DECISIONS.md](DECISIONS.md).
 
+![The largest line's weekly complaints and the newest forecast with its range](results/forecast.png)
+
 The data is the CFPB's public Consumer Complaint Database (CC0): 18.5 million complaints received from January 2018 to mid-November 2026, read as weekly counts for nine product lines. Only counts are read. No complaint text and no personal data.
 
 ## Status
 
-Every number on this page is from my own run of November 27, 2026, on my own machine: Windows 11, Python 3.13.13, with the counts as I fetched them that day. The project was built on November 23, 2026 with Claude as the coding assistant, and `results/RUN_SUMMARY.md` sets my run beside that build, number by number. On the build's counts my machine gave the build's scores and staffing numbers exactly. My final numbers differ a little because the CFPB had revised the newest 12 weeks. `python run_all.py` runs every step in order and keeps a log in `results/run_log.txt`.
+Every number on this page is from my own run of November 27, 2026, on my own machine: Windows 11, Python 3.13.13, with the counts as I fetched them that day. The project was built on November 23, 2026 with Claude as the coding assistant, and `results/RUN_SUMMARY.md` sets my run beside that build, number by number. On the build's counts my machine gave the build's scores and staffing numbers exactly. The picture at the top and the live page were added on December 1, 2026. They read the files the weekly run keeps and add no number. My final numbers differ a little because the CFPB had revised the newest 12 weeks. `python run_all.py` runs every step in order and keeps a log in `results/run_log.txt`.
 
 ## What it found
 
@@ -37,6 +39,8 @@ Every number on this page is from my own run of November 27, 2026, on my own mac
 | 4 | `staffing.py`, `04_staffing.py` | A staffing plan as an optimization, and what each service level would have cost and left unhandled over 151 weeks |
 | 5 | `05_weekly_run.py` | The weekly run: fetch, score, forecast, plan. It keeps a log of every forecast and fills in the real count later |
 | 6 | `06_nb_range_from_past_errors.py` | My own change, measured: a range for the negative binomial model from its own past errors, beside the two ranges above |
+| 7 | `07_readme_chart.py` | The picture at the top of this page, redrawn by the weekly run every Monday |
+| | `page/app.py` | A one-page view of the files the weekly run keeps. It fits no model |
 | | `run_all.py` | Every scripted step in order, with times, into `results/run_log.txt` |
 | | `.github/workflows/weekly.yml` | The weekly run on a schedule, every Monday |
 | | `aws/run_once_on_ec2.py` | The weekly run once on a small EC2 instance that terminates itself |
@@ -54,11 +58,19 @@ python 04_staffing.py
 python 05_weekly_run.py --replay 12
 python 05_weekly_run.py
 python 06_nb_range_from_past_errors.py
+python 07_readme_chart.py
+```
+
+The live page, on your own machine:
+
+```
+pip install -r page/requirements.txt
+streamlit run page/app.py
 ```
 
 Or all of it at once, after both environments are set up: `python run_all.py`, then `python run_all.py --after-decision`.
 
-The counts are in the repository, so nothing needs downloading to start. The 21 tests take seconds and use made-up counts. The back-test takes about five minutes on my machine. `python 00_fetch_counts.py` fetches every week again: about 460 small requests.
+The counts are in the repository, so nothing needs downloading to start. The 26 tests take seconds and use made-up counts. The back-test takes about five minutes on my machine. `python 00_fetch_counts.py` fetches every week again: about 460 small requests.
 
 ## The methods
 
@@ -94,6 +106,8 @@ My first real run was on November 27, 2026. It logged 180 forecasts and scored n
 
 On November 28, 2026 the same job ran on GitHub, started by hand, and committed the counts, the snapshot, the forecast log and the latest page. The same day it ran once on a small EC2 instance, which printed the week's report and ended itself. That run changes nothing in the repository.
 
+The first run on the Monday schedule, due November 30, 2026, started about 14 hours late and committed at 04:39 UTC on December 1. It scored the first logged forecasts: the one-week-ahead forecasts made from the week of October 26, nine for each method. For the four-week mean the error was 6.0% of volume, all 9 ranges held, and the 80% level held in 8 of 9.
+
 `python 05_weekly_run.py --replay 12` rehearses the last 12 runs on stored counts to show the scoring working: 63 forecasts six weeks ahead, 9.7% error, and the 80% level holding 73.0% of the time. That is a rehearsal, not a record: it sees today's version of the old weeks.
 
 ## Limits
@@ -105,7 +119,7 @@ On November 28, 2026 the same job ran on GitHub, started by hand, and committed 
 - Three weeks is not a final count. Between November 23 and November 27, 2026 weeks five to twelve weeks old were revised, one of them down by 2.3%. The snapshots will measure this after a few scheduled runs.
 - The rehearsal's 80% level held 73.0% of the time six weeks ahead, on 63 forecasts. That is under its promise, on few forecasts.
 - Staffing inputs are assumptions. The plan covers each line at its own level, which is not the same as a level for the whole operation.
-- The weekly job has run on GitHub twice, both started by hand on November 28, 2026. The first committed its files, and the second found nothing new to commit. Its first scheduled run was due Monday, November 30, 2026, and did not run. Its runs so far were started by hand. It has run once on EC2, on November 28, 2026, on an instance that ended itself.
+- The weekly job runs on GitHub every Monday. Its first scheduled run started about 14 hours late, and GitHub can delay a scheduled run when it is busy. So far it has scored 9 forecasts a method, all one week ahead: too few to judge the method by. It has run once on EC2, on November 28, 2026, on an instance that ended itself.
 - An independent project on public data.
 
 ## What I learned

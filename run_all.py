@@ -56,7 +56,7 @@ def say(text=""):
 def main_steps(args):
     py = PYTHON["main"]
     steps = [("versions", [py, ME, "--versions", "main"]),
-             ("step 1: tests of the main project (20 expected)", [py, "-m", "pytest", "-q", "-p", "no:cacheprovider"]),
+             ("step 1: tests of the main project", [py, "-m", "pytest", "-q", "-p", "no:cacheprovider"]),
              ("step A0: the old spike guard beside the new one, week by week", [py, ME, "--guard-check"])]
     if args.reference_check:
         steps += [("reference check: back-test on the counts as stored", [py, "02_backtest.py"]),
