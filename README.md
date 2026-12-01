@@ -8,6 +8,8 @@ Time series forecasting of weekly consumer complaint volume by product line, eac
 
 ![The largest line's weekly complaints and the newest forecast with its range](results/forecast.png)
 
+**Live page:** [complaint-volume-forecast.streamlit.app](https://complaint-volume-forecast.streamlit.app/) shows this week's forecast, how the logged forecasts scored, and the staff planned from it. It is free hosting that sleeps when idle and can take about a minute to wake.
+
 The data is the CFPB's public Consumer Complaint Database (CC0): 18.5 million complaints received from January 2018 to mid-November 2026, read as weekly counts for nine product lines. Only counts are read. No complaint text and no personal data.
 
 ## Status
