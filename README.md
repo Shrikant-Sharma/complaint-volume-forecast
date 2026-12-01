@@ -1,6 +1,10 @@
 # Complaint Volume Forecast
 
-A weekly forecast of consumer complaint volume by product line, each with a range, a staffing plan built from it, and a weekly run that scores every forecast once the real count is in.
+Time series forecasting of weekly consumer complaint volume by product line, each forecast with a range, a staffing plan built from it, and a weekly run that scores every forecast once the real count is in.
+
+**Result, November 27, 2026:** six weeks ahead a count model's error was 9.2% of volume against 10.1% for a four-week mean, and the interval on that gap spans zero, so the simple method plans the staff.
+
+**My decision:** plan staff to the 80% service level. Why, in [DECISIONS.md](DECISIONS.md).
 
 The data is the CFPB's public Consumer Complaint Database (CC0): 18.5 million complaints received from January 2018 to mid-November 2026, read as weekly counts for nine product lines. Only counts are read. No complaint text and no personal data.
 
@@ -54,7 +58,7 @@ python 06_nb_range_from_past_errors.py
 
 Or all of it at once, after both environments are set up: `python run_all.py`, then `python run_all.py --after-decision`.
 
-The counts are in the repository, so nothing needs downloading to start. The 21 tests take seconds and use made-up counts. The back-test takes about two minutes. `python 00_fetch_counts.py` fetches every week again: about 460 small requests.
+The counts are in the repository, so nothing needs downloading to start. The 21 tests take seconds and use made-up counts. The back-test takes about five minutes on my machine. `python 00_fetch_counts.py` fetches every week again: about 460 small requests.
 
 ## The methods
 
@@ -101,7 +105,7 @@ On November 28, 2026 the same job ran on GitHub, started by hand, and committed 
 - Three weeks is not a final count. Between November 23 and November 27, 2026 weeks five to twelve weeks old were revised, one of them down by 2.3%. The snapshots will measure this after a few scheduled runs.
 - The rehearsal's 80% level held 73.0% of the time six weeks ahead, on 63 forecasts. That is under its promise, on few forecasts.
 - Staffing inputs are assumptions. The plan covers each line at its own level, which is not the same as a level for the whole operation.
-- The weekly job has run on GitHub once, started by hand on November 28, 2026, and it committed its files. Its first run on the Monday schedule is due November 30, 2026. It has run once on EC2, on November 28, 2026, on an instance that ended itself.
+- The weekly job has run on GitHub twice, both started by hand on November 28, 2026. The first committed its files, and the second found nothing new to commit. Its first scheduled run was due Monday, November 30, 2026, and did not run. Its runs so far were started by hand. It has run once on EC2, on November 28, 2026, on an instance that ended itself.
 - An independent project on public data.
 
 ## What I learned

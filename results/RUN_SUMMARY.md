@@ -366,3 +366,15 @@ From `units/results/compare.md`. A number counts as the same when it differs by 
 | Add-on, library range | 97 |
 | Add-on, units with 12 weeks of history | 430 |
 | Add-on, seed check | 1,469 |
+
+## What each step up in service level costs
+
+Worked out from `results/staffing_by_week.csv` for the service-level decision in DECISIONS.md. The baseline's plan, six weeks ahead, over 151 weeks. The cost for each minute rescued leaves out the worst week, the spike, which no level covers.
+
+| Step up | Extra cost a week | Weeks left short, of 151 | Weeks needing overtime | Minutes a week no longer unhandled, without the worst week | For each minute it rescues |
+|---|---|---|---|---|---|
+| 50% to 80% | $50,891 | 50 to 15 | 117 to 33 | 5,832 | $8.70 |
+| 80% to 90% | $40,842 | 15 to 8 | 33 to 21 | 914 | $44.70 |
+| 90% to 95% | $47,846 | 8 to 4 | 21 to 10 | 581 | $82.40 |
+
+From 80% to 95% in one step: $88,688 a week more, and the weeks left short go from 15 to 4.
