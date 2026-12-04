@@ -9,7 +9,7 @@ anyway after 20 minutes. It needs no key pair, no open port and no role. The run
 changes nothing in the repository: the scheduled run on GitHub is the one that keeps the log.
 
 Credentials come from the environment (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION),
-set in the PowerShell window with $env: and nowhere else. This has not been run against AWS.
+set in the PowerShell window with $env: and nowhere else. It ran once against AWS on November 28, 2026.
 """
 import argparse
 import os
