@@ -19,7 +19,7 @@ Six weeks ahead, 51 units, 156 weeks, 31,824 forecasts.
 1. **No method beat the four-week mean on error by a margin that holds up.** The hierarchical model's error was 10.7% of volume against 10.7%, and the LightGBM model's 10.6%. Both gaps have intervals that span zero.
 2. **What the two models that learn across units removed is the bias.** The four-week mean ran 7.1% low, because volume kept growing: its total was too low in 132 of 156 weeks. The hierarchical model ran 0.4% low and the LightGBM model 0.4% high.
 3. **Fitting each unit alone was the worst of the four.** Error 12.6%, better than the baseline on 6 of 51 units, and its 80% range held 74.0% of the time. Seven numbers from one unit's own weeks is too much to ask of a small unit.
-4. **On the small units the hierarchical model was better on 15 of 17, and the LightGBM model on 1 of 17.** The hierarchical model's gap there is -0.70 points with an interval from -1.48 to +0.05. It reaches zero, so it is not proven. The LightGBM model's gap is +1.80 points (+0.49 to +3.22): worse, and that one holds up.
+4. **On the small units the hierarchical model was better on 15 of 17, and the LightGBM model on 1 of 17.** The hierarchical model's gap there is -0.70 points with an interval from -1.47 to +0.05. It reaches zero, so it is not proven. The LightGBM model's gap is +1.80 points (+0.49 to +3.22): worse, and that one holds up.
 5. **The ranges.** An 80% range held 87.5% of the time for the baseline, 85.9% for the hierarchical model with a narrower range, 76.9% for the LightGBM model and 74.0% for each unit alone.
 6. **A unit with 12 weeks of history can be forecast with a range that holds.** With the hierarchical model its error matched the four-week mean's (10.1% against 10.2%) without the bias (-0.6% against -7.2%), and its range was a quarter narrower and held 83.3%. On the three small units neither range held as promised: 73.3% and 75.4%.
 7. **The library's own range failed in a way an average hides.** Between refits mlforecast gave every unit the same plus-or-minus. It held 95.5% of the time on small units and 38.8% on large ones.
@@ -66,7 +66,7 @@ The gap is the method's error minus the baseline's, in points of volume. Below z
 |---|---|---|---|---|---|
 | Count model for each unit alone | +1.93 (-0.11 to +4.51) | 6 of 51 | +1.13 (+0.03 to +1.93) | 5 of 17 | +1.35 (-1.09 to +4.46) |
 | One LightGBM model for all units | -0.10 (-1.93 to +1.67) | 12 of 51 | +1.80 (+0.49 to +3.22) | 1 of 17 | -0.28 (-2.59 to +1.88) |
-| Hierarchical count model | +0.06 (-1.73 to +1.78) | 34 of 51 | -0.70 (-1.48 to +0.05) | 15 of 17 | -1.39 (-3.59 to +0.85) |
+| Hierarchical count model | +0.06 (-1.73 to +1.78) | 34 of 51 | -0.70 (-1.47 to +0.05) | 15 of 17 | -1.39 (-3.59 to +0.85) |
 
 **The seed check**
 
