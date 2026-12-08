@@ -4410,124 +4410,135 @@ week,product,count,fetched
 2026-09-07,Prepaid card,110,2026-12-01
 2026-09-07,Student loan,335,2026-12-01
 2026-09-07,Vehicle loan or lease,446,2026-12-01
-2026-09-14,Checking or savings account,1881,2026-12-01
-2026-09-14,Credit card,1989,2026-12-01
-2026-09-14,Credit reporting or other personal consumer reports,144221,2026-12-01
-2026-09-14,Debt collection,5083,2026-12-01
-2026-09-14,Debt or credit management,82,2026-12-01
-2026-09-14,"Money transfer, virtual currency, or money service",819,2026-12-01
-2026-09-14,Mortgage,751,2026-12-01
-2026-09-14,"Payday loan, title loan, personal loan, or advance loan",512,2026-12-01
-2026-09-14,Prepaid card,155,2026-12-01
-2026-09-14,Student loan,362,2026-12-01
-2026-09-14,Vehicle loan or lease,531,2026-12-01
-2026-09-21,Checking or savings account,1885,2026-12-01
-2026-09-21,Credit card,2178,2026-12-01
-2026-09-21,Credit reporting or other personal consumer reports,138406,2026-12-01
-2026-09-21,Debt collection,5190,2026-12-01
-2026-09-21,Debt or credit management,68,2026-12-01
-2026-09-21,"Money transfer, virtual currency, or money service",792,2026-12-01
-2026-09-21,Mortgage,770,2026-12-01
-2026-09-21,"Payday loan, title loan, personal loan, or advance loan",458,2026-12-01
-2026-09-21,Prepaid card,128,2026-12-01
-2026-09-21,Student loan,396,2026-12-01
-2026-09-21,Vehicle loan or lease,643,2026-12-01
-2026-09-28,Checking or savings account,1871,2026-12-01
-2026-09-28,Credit card,2055,2026-12-01
-2026-09-28,Credit reporting or other personal consumer reports,139069,2026-12-01
-2026-09-28,Debt collection,5458,2026-12-01
-2026-09-28,Debt or credit management,71,2026-12-01
-2026-09-28,"Money transfer, virtual currency, or money service",778,2026-12-01
-2026-09-28,Mortgage,831,2026-12-01
-2026-09-28,"Payday loan, title loan, personal loan, or advance loan",462,2026-12-01
-2026-09-28,Prepaid card,150,2026-12-01
-2026-09-28,Student loan,339,2026-12-01
-2026-09-28,Vehicle loan or lease,581,2026-12-01
-2026-10-05,Checking or savings account,1907,2026-12-01
-2026-10-05,Credit card,2132,2026-12-01
-2026-10-05,Credit reporting or other personal consumer reports,148509,2026-12-01
-2026-10-05,Debt collection,5216,2026-12-01
-2026-10-05,Debt or credit management,71,2026-12-01
-2026-10-05,"Money transfer, virtual currency, or money service",898,2026-12-01
-2026-10-05,Mortgage,776,2026-12-01
-2026-10-05,"Payday loan, title loan, personal loan, or advance loan",449,2026-12-01
-2026-10-05,Prepaid card,117,2026-12-01
-2026-10-05,Student loan,383,2026-12-01
-2026-10-05,Vehicle loan or lease,544,2026-12-01
-2026-10-12,Checking or savings account,1969,2026-12-01
-2026-10-12,Credit card,2211,2026-12-01
-2026-10-12,Credit reporting or other personal consumer reports,160729,2026-12-01
-2026-10-12,Debt collection,5500,2026-12-01
-2026-10-12,Debt or credit management,80,2026-12-01
-2026-10-12,"Money transfer, virtual currency, or money service",878,2026-12-01
-2026-10-12,Mortgage,758,2026-12-01
-2026-10-12,"Payday loan, title loan, personal loan, or advance loan",514,2026-12-01
-2026-10-12,Prepaid card,121,2026-12-01
-2026-10-12,Student loan,353,2026-12-01
-2026-10-12,Vehicle loan or lease,552,2026-12-01
-2026-10-19,Checking or savings account,2271,2026-12-01
-2026-10-19,Credit card,2368,2026-12-01
-2026-10-19,Credit reporting or other personal consumer reports,161748,2026-12-01
-2026-10-19,Debt collection,5642,2026-12-01
-2026-10-19,Debt or credit management,102,2026-12-01
-2026-10-19,"Money transfer, virtual currency, or money service",971,2026-12-01
-2026-10-19,Mortgage,774,2026-12-01
-2026-10-19,"Payday loan, title loan, personal loan, or advance loan",577,2026-12-01
-2026-10-19,Prepaid card,147,2026-12-01
-2026-10-19,Student loan,337,2026-12-01
-2026-10-19,Vehicle loan or lease,601,2026-12-01
-2026-10-26,Checking or savings account,2062,2026-12-01
-2026-10-26,Credit card,2280,2026-12-01
-2026-10-26,Credit reporting or other personal consumer reports,167421,2026-12-01
-2026-10-26,Debt collection,5084,2026-12-01
-2026-10-26,Debt or credit management,70,2026-12-01
-2026-10-26,"Money transfer, virtual currency, or money service",899,2026-12-01
-2026-10-26,Mortgage,824,2026-12-01
-2026-10-26,"Payday loan, title loan, personal loan, or advance loan",487,2026-12-01
-2026-10-26,Prepaid card,143,2026-12-01
-2026-10-26,Student loan,328,2026-12-01
-2026-10-26,Vehicle loan or lease,565,2026-12-01
-2026-11-02,Checking or savings account,2269,2026-12-01
-2026-11-02,Credit card,2419,2026-12-01
-2026-11-02,Credit reporting or other personal consumer reports,170728,2026-12-01
-2026-11-02,Debt collection,5531,2026-12-01
-2026-11-02,Debt or credit management,77,2026-12-01
-2026-11-02,"Money transfer, virtual currency, or money service",929,2026-12-01
-2026-11-02,Mortgage,813,2026-12-01
-2026-11-02,"Payday loan, title loan, personal loan, or advance loan",527,2026-12-01
-2026-11-02,Prepaid card,140,2026-12-01
-2026-11-02,Student loan,302,2026-12-01
-2026-11-02,Vehicle loan or lease,611,2026-12-01
-2026-11-09,Checking or savings account,1878,2026-12-01
-2026-11-09,Credit card,2246,2026-12-01
-2026-11-09,Credit reporting or other personal consumer reports,168946,2026-12-01
-2026-11-09,Debt collection,5134,2026-12-01
-2026-11-09,Debt or credit management,70,2026-12-01
-2026-11-09,"Money transfer, virtual currency, or money service",970,2026-12-01
-2026-11-09,Mortgage,699,2026-12-01
-2026-11-09,"Payday loan, title loan, personal loan, or advance loan",453,2026-12-01
-2026-11-09,Prepaid card,168,2026-12-01
-2026-11-09,Student loan,345,2026-12-01
-2026-11-09,Vehicle loan or lease,597,2026-12-01
-2026-11-16,Checking or savings account,879,2026-12-01
-2026-11-16,Credit card,1067,2026-12-01
-2026-11-16,Credit reporting or other personal consumer reports,151928,2026-12-01
-2026-11-16,Debt collection,3052,2026-12-01
-2026-11-16,Debt or credit management,30,2026-12-01
-2026-11-16,"Money transfer, virtual currency, or money service",333,2026-12-01
-2026-11-16,Mortgage,218,2026-12-01
-2026-11-16,"Payday loan, title loan, personal loan, or advance loan",213,2026-12-01
-2026-11-16,Prepaid card,56,2026-12-01
-2026-11-16,Student loan,196,2026-12-01
-2026-11-16,Vehicle loan or lease,231,2026-12-01
-2026-11-23,Checking or savings account,330,2026-12-01
-2026-11-23,Credit card,375,2026-12-01
-2026-11-23,Credit reporting or other personal consumer reports,100038,2026-12-01
-2026-11-23,Debt collection,1017,2026-12-01
-2026-11-23,Debt or credit management,6,2026-12-01
-2026-11-23,"Money transfer, virtual currency, or money service",66,2026-12-01
-2026-11-23,Mortgage,39,2026-12-01
-2026-11-23,"Payday loan, title loan, personal loan, or advance loan",61,2026-12-01
-2026-11-23,Prepaid card,15,2026-12-01
-2026-11-23,Student loan,17,2026-12-01
-2026-11-23,Vehicle loan or lease,116,2026-12-01
+2026-09-14,Checking or savings account,1882,2026-12-08
+2026-09-14,Credit card,1989,2026-12-08
+2026-09-14,Credit reporting or other personal consumer reports,144200,2026-12-08
+2026-09-14,Debt collection,5080,2026-12-08
+2026-09-14,Debt or credit management,82,2026-12-08
+2026-09-14,"Money transfer, virtual currency, or money service",819,2026-12-08
+2026-09-14,Mortgage,752,2026-12-08
+2026-09-14,"Payday loan, title loan, personal loan, or advance loan",512,2026-12-08
+2026-09-14,Prepaid card,155,2026-12-08
+2026-09-14,Student loan,363,2026-12-08
+2026-09-14,Vehicle loan or lease,531,2026-12-08
+2026-09-21,Checking or savings account,1907,2026-12-08
+2026-09-21,Credit card,2204,2026-12-08
+2026-09-21,Credit reporting or other personal consumer reports,138427,2026-12-08
+2026-09-21,Debt collection,5244,2026-12-08
+2026-09-21,Debt or credit management,70,2026-12-08
+2026-09-21,"Money transfer, virtual currency, or money service",800,2026-12-08
+2026-09-21,Mortgage,778,2026-12-08
+2026-09-21,"Payday loan, title loan, personal loan, or advance loan",471,2026-12-08
+2026-09-21,Prepaid card,130,2026-12-08
+2026-09-21,Student loan,400,2026-12-08
+2026-09-21,Vehicle loan or lease,651,2026-12-08
+2026-09-28,Checking or savings account,1888,2026-12-08
+2026-09-28,Credit card,2083,2026-12-08
+2026-09-28,Credit reporting or other personal consumer reports,139112,2026-12-08
+2026-09-28,Debt collection,5550,2026-12-08
+2026-09-28,Debt or credit management,73,2026-12-08
+2026-09-28,"Money transfer, virtual currency, or money service",788,2026-12-08
+2026-09-28,Mortgage,836,2026-12-08
+2026-09-28,"Payday loan, title loan, personal loan, or advance loan",467,2026-12-08
+2026-09-28,Prepaid card,152,2026-12-08
+2026-09-28,Student loan,348,2026-12-08
+2026-09-28,Vehicle loan or lease,585,2026-12-08
+2026-10-05,Checking or savings account,1900,2026-12-08
+2026-10-05,Credit card,2128,2026-12-08
+2026-10-05,Credit reporting or other personal consumer reports,141565,2026-12-08
+2026-10-05,Debt collection,5219,2026-12-08
+2026-10-05,Debt or credit management,71,2026-12-08
+2026-10-05,"Money transfer, virtual currency, or money service",898,2026-12-08
+2026-10-05,Mortgage,777,2026-12-08
+2026-10-05,"Payday loan, title loan, personal loan, or advance loan",449,2026-12-08
+2026-10-05,Prepaid card,116,2026-12-08
+2026-10-05,Student loan,385,2026-12-08
+2026-10-05,Vehicle loan or lease,544,2026-12-08
+2026-10-12,Checking or savings account,1966,2026-12-08
+2026-10-12,Credit card,2209,2026-12-08
+2026-10-12,Credit reporting or other personal consumer reports,156687,2026-12-08
+2026-10-12,Debt collection,5526,2026-12-08
+2026-10-12,Debt or credit management,80,2026-12-08
+2026-10-12,"Money transfer, virtual currency, or money service",880,2026-12-08
+2026-10-12,Mortgage,759,2026-12-08
+2026-10-12,"Payday loan, title loan, personal loan, or advance loan",515,2026-12-08
+2026-10-12,Prepaid card,122,2026-12-08
+2026-10-12,Student loan,351,2026-12-08
+2026-10-12,Vehicle loan or lease,553,2026-12-08
+2026-10-19,Checking or savings account,2264,2026-12-08
+2026-10-19,Credit card,2374,2026-12-08
+2026-10-19,Credit reporting or other personal consumer reports,160857,2026-12-08
+2026-10-19,Debt collection,5672,2026-12-08
+2026-10-19,Debt or credit management,102,2026-12-08
+2026-10-19,"Money transfer, virtual currency, or money service",972,2026-12-08
+2026-10-19,Mortgage,777,2026-12-08
+2026-10-19,"Payday loan, title loan, personal loan, or advance loan",578,2026-12-08
+2026-10-19,Prepaid card,147,2026-12-08
+2026-10-19,Student loan,338,2026-12-08
+2026-10-19,Vehicle loan or lease,601,2026-12-08
+2026-10-26,Checking or savings account,2053,2026-12-08
+2026-10-26,Credit card,2274,2026-12-08
+2026-10-26,Credit reporting or other personal consumer reports,161910,2026-12-08
+2026-10-26,Debt collection,5105,2026-12-08
+2026-10-26,Debt or credit management,68,2026-12-08
+2026-10-26,"Money transfer, virtual currency, or money service",895,2026-12-08
+2026-10-26,Mortgage,824,2026-12-08
+2026-10-26,"Payday loan, title loan, personal loan, or advance loan",490,2026-12-08
+2026-10-26,Prepaid card,144,2026-12-08
+2026-10-26,Student loan,329,2026-12-08
+2026-10-26,Vehicle loan or lease,566,2026-12-08
+2026-11-02,Checking or savings account,2269,2026-12-08
+2026-11-02,Credit card,2429,2026-12-08
+2026-11-02,Credit reporting or other personal consumer reports,170722,2026-12-08
+2026-11-02,Debt collection,5586,2026-12-08
+2026-11-02,Debt or credit management,77,2026-12-08
+2026-11-02,"Money transfer, virtual currency, or money service",936,2026-12-08
+2026-11-02,Mortgage,816,2026-12-08
+2026-11-02,"Payday loan, title loan, personal loan, or advance loan",528,2026-12-08
+2026-11-02,Prepaid card,147,2026-12-08
+2026-11-02,Student loan,306,2026-12-08
+2026-11-02,Vehicle loan or lease,612,2026-12-08
+2026-11-09,Checking or savings account,1887,2026-12-08
+2026-11-09,Credit card,2276,2026-12-08
+2026-11-09,Credit reporting or other personal consumer reports,168935,2026-12-08
+2026-11-09,Debt collection,5205,2026-12-08
+2026-11-09,Debt or credit management,73,2026-12-08
+2026-11-09,"Money transfer, virtual currency, or money service",981,2026-12-08
+2026-11-09,Mortgage,703,2026-12-08
+2026-11-09,"Payday loan, title loan, personal loan, or advance loan",454,2026-12-08
+2026-11-09,Prepaid card,173,2026-12-08
+2026-11-09,Student loan,347,2026-12-08
+2026-11-09,Vehicle loan or lease,602,2026-12-08
+2026-11-16,Checking or savings account,2019,2026-12-08
+2026-11-16,Credit card,2268,2026-12-08
+2026-11-16,Credit reporting or other personal consumer reports,169307,2026-12-08
+2026-11-16,Debt collection,5028,2026-12-08
+2026-11-16,Debt or credit management,57,2026-12-08
+2026-11-16,"Money transfer, virtual currency, or money service",1035,2026-12-08
+2026-11-16,Mortgage,622,2026-12-08
+2026-11-16,"Payday loan, title loan, personal loan, or advance loan",516,2026-12-08
+2026-11-16,Prepaid card,131,2026-12-08
+2026-11-16,Student loan,299,2026-12-08
+2026-11-16,Vehicle loan or lease,555,2026-12-08
+2026-11-23,Checking or savings account,633,2026-12-08
+2026-11-23,Credit card,821,2026-12-08
+2026-11-23,Credit reporting or other personal consumer reports,132251,2026-12-08
+2026-11-23,Debt collection,2527,2026-12-08
+2026-11-23,Debt or credit management,18,2026-12-08
+2026-11-23,"Money transfer, virtual currency, or money service",220,2026-12-08
+2026-11-23,Mortgage,143,2026-12-08
+2026-11-23,"Payday loan, title loan, personal loan, or advance loan",147,2026-12-08
+2026-11-23,Prepaid card,32,2026-12-08
+2026-11-23,Student loan,190,2026-12-08
+2026-11-23,Vehicle loan or lease,201,2026-12-08
+2026-11-30,Checking or savings account,392,2026-12-08
+2026-11-30,Credit card,417,2026-12-08
+2026-11-30,Credit reporting or other personal consumer reports,98905,2026-12-08
+2026-11-30,Debt collection,1029,2026-12-08
+2026-11-30,Debt or credit management,22,2026-12-08
+2026-11-30,"Money transfer, virtual currency, or money service",94,2026-12-08
+2026-11-30,Mortgage,47,2026-12-08
+2026-11-30,"Payday loan, title loan, personal loan, or advance loan",74,2026-12-08
+2026-11-30,Prepaid card,15,2026-12-08
+2026-11-30,Student loan,102,2026-12-08
+2026-11-30,Vehicle loan or lease,148,2026-12-08
