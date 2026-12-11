@@ -12,6 +12,8 @@ Time series forecasting of weekly consumer complaint volume by product line, eac
 
 The data is the CFPB's public Consumer Complaint Database (CC0): 18.5 million complaints received from January 2018 to mid-November 2026, read as weekly counts for nine product lines. Only counts are read. No complaint text and no personal data.
 
+**Size.** 461 weeks for each of 9 product lines, and 27,504 back-test forecasts scored against the real counts. One full pass of the main part ran in 309 seconds on my laptop. The many-units add-on covers 51 units, the states, and ran in 2,587 seconds, most of it the hierarchical model refitted over three seeds.
+
 ## Status
 
 Every number on this page is from my own run of November 27, 2026, on my own machine: Windows 11, Python 3.13.13, with the counts as I fetched them that day. The project was built on November 23, 2026 with Claude as the coding assistant, and `results/RUN_SUMMARY.md` sets my run beside that build, number by number. On the build's counts my machine gave the build's scores and staffing numbers exactly. The picture at the top and the live page were added on December 1, 2026. They read the files the weekly run keeps and add no number. My final numbers differ a little because the CFPB had revised the newest 12 weeks. `python run_all.py` runs every step in order and keeps a log in `results/run_log.txt`.
