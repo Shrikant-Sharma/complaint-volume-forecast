@@ -21,6 +21,14 @@ def md(frame):
     return head + "\n" + body
 
 
+def without_worst(x):
+    share = x.unhandled_minutes / x.minutes_needed
+    rest = x.drop(index=share.idxmax())
+    if not rest.minutes_needed.sum():
+        return float("nan")
+    return round(100 * rest.unhandled_minutes.sum() / rest.minutes_needed.sum(), 2)
+
+
 def main():
     s = settings()
     d = pd.read_csv(os.path.join(RESULTS, "backtest_forecasts.csv"))
@@ -49,9 +57,7 @@ def main():
         "weeks_needing_overtime_pct": round(100 * (x.overtime_cost > 0.01).mean(), 1),
         "unhandled_pct_of_minutes": round(100 * x.unhandled_minutes.sum() / x.minutes_needed.sum(), 2),
         "worst_week_unhandled_pct": round(100 * (x.unhandled_minutes / x.minutes_needed).max(), 1),
-        "unhandled_pct_without_worst_week": round(
-            100 * x.sort_values("unhandled_minutes").unhandled_minutes.iloc[:-1].sum()
-            / x.sort_values("unhandled_minutes").minutes_needed.iloc[:-1].sum(), 2),
+        "unhandled_pct_without_worst_week": without_worst(x),
     }), include_groups=False).reset_index()
     for col in ("agents_a_week", "cost_a_week"):
         g[col] = g[col].astype(int)
