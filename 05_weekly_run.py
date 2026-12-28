@@ -70,6 +70,9 @@ def run(today, log_path, snapshot_path=None, out_dir=RESULTS, raw_path=None):
     wide_all = (load_weekly(raw_path) if raw_path else load_weekly()).drop(columns=[OTHER], errors="ignore")
     snaps = snapshot(wide_all, today, snapshot_path) if snapshot_path else None
     wide = trusted(wide_all, today, s["mature_lag_weeks"])
+    expected = monday(today) - dt.timedelta(weeks=1 + s["mature_lag_weeks"])
+    if wide.empty or wide.index[-1].date() != expected:
+        raise ValueError(f"Stale source: expected trusted week {expected}")
     origin = wide.index[-1]
     low, high = (f"q{int(q * 100):02d}" for q in s["range"])
     level = f"q{int(s['service_level'] * 100):02d}"
@@ -93,8 +96,11 @@ def run(today, log_path, snapshot_path=None, out_dir=RESULTS, raw_path=None):
                         "service_level": s["service_level"], "actual": float("nan"), "scored_on": None})
     new["fit_status"] = table.fit_status
     new = new.astype({"scored_on": "object"})
-    earlier = log[log.origin != origin.date().isoformat()]
-    log = pd.concat([earlier, new], ignore_index=True) if len(earlier) else new
+    if (log.origin == origin.date().isoformat()).any():
+        revisions = os.path.splitext(log_path)[0] + "_revisions.csv"
+        new.to_csv(revisions, mode="a", header=not os.path.exists(revisions), index=False)
+    else:
+        log = pd.concat([log, new], ignore_index=True) if len(log) else new
     log.to_csv(log_path, index=False)
     # 4. plan
     model = s["staffing_model"]
