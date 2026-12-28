@@ -36,6 +36,10 @@ def main():
     out = out.merge(actual, on=["target", "line"], how="left")
     os.makedirs(RESULTS, exist_ok=True)
     out.to_csv(os.path.join(RESULTS, "backtest_forecasts.csv"), index=False)
+    nb = out[out.model == "negative_binomial"]
+    fallback = nb.fit_status.eq("poisson_fallback").groupby(nb.h).agg(["sum", "size", "mean"])
+    fallback.columns = ["fallbacks", "forecasts", "fallback_share"]
+    fallback.to_csv(os.path.join(RESULTS, "fallback_by_horizon.csv"))
     print(f"origins {len(origins)}: {weeks[origins[0]].date()} to {weeks[origins[-1]].date()}; "
           f"rows {len(out):,}; seconds {time.time() - start:.0f}")
 

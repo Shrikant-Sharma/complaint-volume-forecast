@@ -105,18 +105,24 @@ def fit_count_models(x, target):
         warnings.simplefilter("ignore")
         poisson = sm.GLM(target, x, family=sm.families.Poisson()).fit()
         mu = poisson.fittedvalues
+        if not poisson.converged or not np.isfinite(poisson.params).all() or not np.all(np.isfinite(mu) & (mu > 0)):
+            raise ValueError("Unusable Poisson fit")
         dof = max(len(target) - x.shape[1], 1)
         # variance = mu + alpha * mu^2, so alpha is the mean of ((y - mu)^2 - mu) / mu^2
         alpha = float(max(np.sum(((target - mu) ** 2 - mu) / mu ** 2) / dof, 0.0))
+        if not np.isfinite(alpha):
+            raise ValueError("Unusable dispersion")
         if alpha < 1e-8:
-            return poisson, poisson, 0.0
+            return poisson, poisson, 0.0, "poisson_limit"
         try:
             negbin = sm.GLM(target, x, family=sm.families.NegativeBinomial(alpha=alpha)).fit(start_params=poisson.params)
-        except ValueError:          # the fit did not settle: keep the Poisson mean and the measured spread
-            return poisson, poisson, alpha
-        mu = negbin.fittedvalues
+            mu = negbin.fittedvalues
+            if not negbin.converged or not np.isfinite(negbin.params).all() or not np.all(np.isfinite(mu) & (mu > 0)):
+                raise ValueError("Unusable negative binomial fit")
+        except (ValueError, np.linalg.LinAlgError, FloatingPointError, OverflowError):
+            return poisson, poisson, alpha, "poisson_fallback"
         alpha = float(max(np.sum(((target - mu) ** 2 - mu) / mu ** 2) / dof, 1e-8))
-    return poisson, negbin, alpha
+    return poisson, negbin, alpha, "fitted"
 
 
 def forecast_one(y, weeks, origin, h, train_weeks=156, guard=True):
@@ -147,12 +153,12 @@ def forecast_one(y, weeks, origin, h, train_weeks=156, guard=True):
         ratio = (baseline_target + 1) / (np.maximum(past, 0) + 1)
         out[name] = (max(point, 0.0), np.maximum((point + 1) * np.quantile(ratio, QUANTILES) - 1, 0), {})
 
-    poisson, negbin, alpha = fit_count_models(x, target)
+    poisson, negbin, alpha, status = fit_count_models(x, target)
     mu_p = float(np.exp(guarded @ poisson.params))
     mu_n = float(np.exp(guarded @ negbin.params))
     out["poisson"] = (mu_p, stats.poisson.ppf(QUANTILES, mu_p), {})
     out["negative_binomial"] = (mu_n, nb_quantiles(mu_n, alpha),
-                                {"alpha": alpha, "coefficients": dict(zip(FEATURES, negbin.params))})
+                                {"alpha": alpha, "fit_status": status, "coefficients": dict(zip(FEATURES, negbin.params))})
     return out
 
 
@@ -170,6 +176,7 @@ def forecast_table(wide, origin_week, horizons, train_weeks=156, lines=None, gua
                        "line": line, "h": h, "model": model, "mean": round(mean, 1)}
                 row.update({f"q{int(q * 100):02d}": round(float(v), 1) for q, v in zip(QUANTILES, quantiles)})
                 if model == "negative_binomial":
+                    row["fit_status"] = extra["fit_status"]
                     row["alpha"] = round(extra["alpha"], 5)
                 rows.append(row)
     return pd.DataFrame(rows)

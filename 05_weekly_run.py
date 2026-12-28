@@ -91,6 +91,7 @@ def run(today, log_path, snapshot_path=None, out_dir=RESULTS, raw_path=None):
                         "line": table.line, "h": table.h, "model": table.model, "mean": table["mean"],
                         "low": table[low], "high": table[high], "level": table[level],
                         "service_level": s["service_level"], "actual": float("nan"), "scored_on": None})
+    new["fit_status"] = table.fit_status
     new = new.astype({"scored_on": "object"})
     earlier = log[log.origin != origin.date().isoformat()]
     log = pd.concat([earlier, new], ignore_index=True) if len(earlier) else new
