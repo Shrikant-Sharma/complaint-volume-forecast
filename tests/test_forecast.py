@@ -51,9 +51,10 @@ def test_renamed_products_are_added_into_one_line(tmp_path):
     path = tmp_path / "raw.csv"
     pd.DataFrame([{"week": "2024-01-01", "product": "Credit card", "count": 10, "fetched": "x"},
                   {"week": "2024-01-01", "product": "Prepaid card", "count": 3, "fetched": "x"},
+                  {"week": "2024-01-08", "product": "Mortgage", "count": 1, "fetched": "x"},
                   {"week": "2024-01-15", "product": "Credit card or prepaid card", "count": 7, "fetched": "x"}]).to_csv(path, index=False)
     wide = fc.load_weekly(path)
-    assert list(wide["Credit card or prepaid card"]) == [13, 0, 7]        # the missing week is there, as zero
+    assert list(wide["Credit card or prepaid card"]) == [13, 0, 7]        # only this product is missing
 
 
 def test_monday():

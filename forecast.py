@@ -24,6 +24,9 @@ def load_weekly(path=RAW):
     raw["line"] = raw["product"].map(LINE_OF).fillna(OTHER)
     wide = raw.pivot_table(index="week", columns="line", values="count", aggfunc="sum")
     weeks = pd.date_range(wide.index.min(), wide.index.max(), freq="7D")
+    missing = weeks.difference(wide.index)
+    if len(missing):
+        raise ValueError(f"Missing source week: {missing[0].date()}")
     return wide.reindex(weeks).fillna(0).astype(int)
 
 
