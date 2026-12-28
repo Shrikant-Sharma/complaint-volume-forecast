@@ -52,16 +52,17 @@ def snapshot(wide, today, path, keep=12):
     return out
 
 
-def growth_table(snaps):
-    """How much a week's count grew between the first time it was seen and the latest."""
-    if snaps.seen_on.nunique() < 2:
-        return None
+def growth_table(snaps, reference_age=3):
+    """Compare each cohort with its observed count at a common age."""
     s = snaps.groupby(["seen_on", "week"])["count"].sum().reset_index()
     s["age_weeks"] = ((pd.to_datetime(s.seen_on) - pd.to_datetime(s.week)).dt.days - 7) // 7
-    latest = s.sort_values("seen_on").groupby("week")["count"].last().rename("latest")
-    s = s.join(latest, on="week")
-    s["share_of_latest_pct"] = 100 * s["count"] / s.latest
-    return s.groupby("age_weeks").share_of_latest_pct.agg(["mean", "count"]).round(1).reset_index()
+    s = s.sort_values("seen_on").drop_duplicates(["week", "age_weeks"], keep="last")
+    ref = s[(s.age_weeks == reference_age) & (s["count"] > 0)].set_index("week")["count"]
+    s = s[s.age_weeks < reference_age].join(ref.rename("mature"), on="week", how="inner")
+    if s.empty:
+        return None
+    s["share_pct"] = 100 * s["count"] / s.mature
+    return s.groupby("age_weeks").share_pct.agg(["mean", "count"]).round(1).reset_index()
 
 
 def run(today, log_path, snapshot_path=None, out_dir=RESULTS, raw_path=None):
@@ -124,9 +125,9 @@ def run(today, log_path, snapshot_path=None, out_dir=RESULTS, raw_path=None):
                                {"team": "Cost for the week", "agents": f"${staff['cost']:,.0f}"}])),
             "## Scoreboard: logged forecasts whose real count has arrived",
             md(board) if board is not None else "None yet. A forecast is scored once its week is old enough to trust."]
-    growth = growth_table(snaps) if snaps is not None else None
+    growth = growth_table(snaps, s["mature_lag_weeks"]) if snaps is not None else None
     if growth is not None:
-        text += ["## How much a week's count grows after it is first seen (share of the latest count, by age in weeks)", md(growth)]
+        text += [f"## Share of the count at age {s['mature_lag_weeks']} weeks, by age in weeks", md(growth)]
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "latest.md"), "w", encoding="utf-8") as f:
         f.write("\n\n".join(text) + "\n")
