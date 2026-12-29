@@ -1,0 +1,3 @@
+# The chart has dark lines, so the page stays light, also for a visitor whose system is dark. Drafted with Claude.
+[theme]
+base = "light"
